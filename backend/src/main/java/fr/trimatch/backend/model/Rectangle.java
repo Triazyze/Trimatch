@@ -1,14 +1,19 @@
 package fr.trimatch.backend.model;
 
 public class Rectangle {
-    int longueur = 0;
-    int largeur = 0;
+    String rectangleTexte = "Rectangle instancié";
+    int rectangleLongueur = 10;
+    int rectangleLargeur = 20;
 
-    public int getlongueur() {
-        return longueur;
+    public String getRectangle() {
+        return rectangleTexte;
     }
 
-    public int getlargeur() {
-        return largeur;
+    public int getRectangleLongueur() {
+        return rectangleLongueur;
+    }
+
+    public int getRectangleLargeur() {
+        return rectangleLargeur;
     }
 }

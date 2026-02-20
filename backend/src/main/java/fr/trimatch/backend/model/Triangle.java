@@ -1,14 +1,20 @@
 package fr.trimatch.backend.model;
 
 public class Triangle {
-    int base = 0;
-    int hauteur = 0;
+    String triangleTexte = "Triangle instancié";
+    int triangleBase = 10;
+    int triangleHauteur = 30;
 
-    public int getBase() {
-        return base;
+    public String getTriangle() {
+        return triangleTexte;
     }
 
-    public int getHauteur() {
-        return hauteur;
+    public int getTriangleBase() {
+        return triangleBase;
     }
+
+    public int getTriangleHauteur() {
+        return triangleHauteur;
+    }
+    
 }

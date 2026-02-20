@@ -1,15 +1,15 @@
 package fr.trimatch.backend.model;
 
 public class Rond {
-    int rayon = 0;
+    String rondTexte = "Rond instancié";
+    int rondRayon = 15;
 
-    public int getRayon() {
-        return rayon;
+    public String getRond() {
+        return rondTexte;
     }
     
-    public int setRayon() {
-        rayon = rayon + 1;
-        return rayon;
+    public int getRondRayon() {
+        return rondRayon;
     }
 
 }
