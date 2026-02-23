@@ -1,21 +1,19 @@
 package fr.trimatch.backend.model;
 
-public class Rectangle extends Shapes {
+public class Rectangle extends Shape {
     private double rectangleLength;
     private double rectangleWidth;
 
-    public double setRectangleLength(double rectangleLength) {
+    public void setRectangleLength(double rectangleLength) {
         this.rectangleLength = rectangleLength;
-        return rectangleLength;
     }
 
     public double getRectangleLength() {
         return rectangleLength;
     }
 
-    public double setRectangleWidth(double rectangleWidth) {
+    public void setRectangleWidth(double rectangleWidth) {
         this.rectangleWidth = rectangleWidth;
-        return rectangleWidth;
     }
 
     public double getRectangleWidth() {
@@ -23,8 +21,14 @@ public class Rectangle extends Shapes {
     }
 
     @Override
-    public double getShapeArea() {
+    public double calculateShapeArea() {
         double area = rectangleLength * rectangleWidth;
         return area;
+    }
+
+    @Override
+    public double calculateShapePerimeter() {
+        double perimeter = 2 * (rectangleLength + rectangleWidth);
+        return perimeter;
     }
 }

@@ -1,32 +1,26 @@
 package fr.trimatch.backend.model;
 
-public class Triangle extends Shapes {
-    private double triangleBase = 10;
-    private double triangleHeight = 30;
+public class Triangle extends Shape {
+    private double triangleSide;
 
-
-    public double setTriangleBase(int triangleBase) {
-        this.triangleBase = triangleBase;
-        return triangleBase;
+    public void setTriangleSide(double triangleSide) {
+        this.triangleSide = triangleSide;
     }
 
-    public double getTriangleBase() {
-        return triangleBase;
-    }
-
-    public double setTriangleHeight(int triangleHeight) {
-        this.triangleHeight = triangleHeight;
-        return triangleHeight;
-    }
-
-    public double getTriangleHeight() {
-        return triangleHeight;
+    public double getTriangleSide() {
+        return triangleSide;
     }
 
     @Override
-    public double getShapeArea() {
-        double area = triangleHeight * triangleBase;
+    public double calculateShapeArea() {
+        double area = (triangleSide * triangleSide * Math.sqrt(3)) / 4;
         return area;
     }
-    
+
+    @Override
+    public double calculateShapePerimeter() {
+        double perimeter = 3 * triangleSide;
+        return perimeter;
+    }
+
 }

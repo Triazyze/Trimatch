@@ -1,5 +1,9 @@
 package fr.trimatch.backend.model;
 
-public class Gems extends Shapes {
+public class Gems {
+
+    public Gems() {}
+
+    
 
 }
