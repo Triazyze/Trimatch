@@ -1,30 +1,32 @@
 package fr.trimatch.backend.model;
 
-public class Triangle {
-    private String triangleTexte = "Triangle instancié";
-    private int triangleBase = 10;
-    private int triangleHauteur = 30;
+public class Triangle extends Shapes {
+    private double triangleBase = 10;
+    private double triangleHeight = 30;
 
-    public String getTriangle() {
-        return triangleTexte;
-    }
 
-    public int setTriangleBase(int triangleBase) {
+    public double setTriangleBase(int triangleBase) {
         this.triangleBase = triangleBase;
         return triangleBase;
     }
 
-    public int getTriangleBase() {
+    public double getTriangleBase() {
         return triangleBase;
     }
 
-    public int setTriangleHauteur(int triangleHauteur) {
-        this.triangleHauteur = triangleHauteur;
-        return triangleHauteur;
+    public double setTriangleHeight(int triangleHeight) {
+        this.triangleHeight = triangleHeight;
+        return triangleHeight;
     }
 
-    public int getTriangleHauteur() {
-        return triangleHauteur;
+    public double getTriangleHeight() {
+        return triangleHeight;
+    }
+
+    @Override
+    public double getShapeArea() {
+        double area = triangleHeight * triangleBase;
+        return area;
     }
     
 }

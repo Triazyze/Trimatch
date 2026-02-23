@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import fr.trimatch.backend.model.Rond;
+import fr.trimatch.backend.model.Circle;
 import fr.trimatch.backend.model.Rectangle;
 import fr.trimatch.backend.model.Triangle;
 
@@ -15,8 +15,8 @@ import fr.trimatch.backend.model.Triangle;
 public class FormeController {
 
     @GetMapping("/rond")
-    public Rond createRond() {
-        return new Rond();
+    public Circle createCircle() {
+        return new Circle();
     }
 
     @GetMapping("/rectangle")

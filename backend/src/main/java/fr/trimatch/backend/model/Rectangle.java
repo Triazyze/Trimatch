@@ -1,29 +1,30 @@
 package fr.trimatch.backend.model;
 
-public class Rectangle {
-    private String rectangleTexte = "Rectangle instancié";
-    private int rectangleLongueur = 10;
-    private int rectangleLargeur = 20;
+public class Rectangle extends Shapes {
+    private double rectangleLength;
+    private double rectangleWidth;
 
-    public String getRectangle() {
-        return rectangleTexte;
+    public double setRectangleLength(double rectangleLength) {
+        this.rectangleLength = rectangleLength;
+        return rectangleLength;
     }
 
-    public int setRectangleLongueur(int rectangleLongueur) {
-        this.rectangleLongueur = rectangleLongueur;
-        return rectangleLongueur;
+    public double getRectangleLength() {
+        return rectangleLength;
     }
 
-    public int getRectangleLongueur() {
-        return rectangleLongueur;
+    public double setRectangleWidth(double rectangleWidth) {
+        this.rectangleWidth = rectangleWidth;
+        return rectangleWidth;
     }
 
-    public int setRectangleLargeur(int rectangleLargeur) {
-        this.rectangleLargeur = rectangleLargeur;
-        return rectangleLargeur;
+    public double getRectangleWidth() {
+        return rectangleWidth;
     }
 
-    public int getRectangleLargeur() {
-        return rectangleLargeur;
+    @Override
+    public double getShapeArea() {
+        double area = rectangleLength * rectangleWidth;
+        return area;
     }
 }
