@@ -18,7 +18,7 @@ public class GemLook {
     public void addShape(Shape s) {
         this.shapes.add(s);
     }
-
+    
     public List<Shape> getShapes() {
         return shapes;
     }
@@ -26,6 +26,7 @@ public class GemLook {
     public int getShapesAmount() {
         return shapes.size();
     }
+
 
     // On parcours la liste des fomes "shapes" et on ajoute l'aire de chaque forme
     // "shape" de la liste
