@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class GemLook {
-    protected long id;
+    private long id;
     private List<Shape> shapes = new ArrayList<>();
 
     public GemLook() {
@@ -14,19 +14,35 @@ public class GemLook {
         this.id = id;
     }
 
+    public GemLook(long id, List<Shape> shapes) {
+        this.id = id;
+        this.shapes = shapes;
+    }
+
     // On ajoute la forme "s" à la liste de formes "shapes"
     public void addShape(Shape s) {
         this.shapes.add(s);
     }
-    
+
     public List<Shape> getShapes() {
         return shapes;
+    }
+
+    public void setShapes(List<Shape> shapes) {
+        this.shapes = shapes;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public int getShapesAmount() {
         return shapes.size();
     }
-
 
     // On parcours la liste des fomes "shapes" et on ajoute l'aire de chaque forme
     // "shape" de la liste

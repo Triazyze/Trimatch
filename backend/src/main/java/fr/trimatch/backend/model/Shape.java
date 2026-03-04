@@ -1,10 +1,10 @@
 package fr.trimatch.backend.model;
 
 public abstract class Shape {
-    protected String shapeName;
-    protected String shapeColor;
-    protected double x;
-    protected double y;
+    private String shapeName;
+    private String shapeColor;
+    private double x;
+    private double y;
 
     public Shape() {}
 
