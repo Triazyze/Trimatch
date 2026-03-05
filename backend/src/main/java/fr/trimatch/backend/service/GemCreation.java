@@ -1,10 +1,10 @@
 package fr.trimatch.backend.service;
 
-import fr.trimatch.backend.model.Circle;
-import fr.trimatch.backend.model.Rectangle;
-import fr.trimatch.backend.model.Triangle;
-import fr.trimatch.backend.model.Shape;
 import fr.trimatch.backend.model.GemLook;
+import fr.trimatch.backend.model.BasicShapes.Circle;
+import fr.trimatch.backend.model.BasicShapes.Rectangle;
+import fr.trimatch.backend.model.BasicShapes.Shape;
+import fr.trimatch.backend.model.BasicShapes.Triangle;
 
 public class GemCreation {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package fr.trimatch.backend.model;
+package fr.trimatch.backend.model.BasicShapes;
 
 public class Triangle extends Shape {
     private double triangleSide;

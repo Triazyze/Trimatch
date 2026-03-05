@@ -1,4 +1,4 @@
-package fr.trimatch.backend.model;
+package fr.trimatch.backend.model.BasicShapes;
 
 public abstract class Shape {
     private String shapeName;

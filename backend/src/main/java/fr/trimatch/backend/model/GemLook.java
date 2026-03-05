@@ -1,6 +1,9 @@
 package fr.trimatch.backend.model;
 
 import java.util.List;
+
+import fr.trimatch.backend.model.BasicShapes.Shape;
+
 import java.util.ArrayList;
 
 public class GemLook {

@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import fr.trimatch.backend.model.Circle;
-import fr.trimatch.backend.model.Triangle;
-import fr.trimatch.backend.model.Rectangle;
 import fr.trimatch.backend.model.GemLook;
+import fr.trimatch.backend.model.BasicShapes.Circle;
+import fr.trimatch.backend.model.BasicShapes.Rectangle;
+import fr.trimatch.backend.model.BasicShapes.Triangle;
 
 @SpringBootTest
 class GemLookTest {
