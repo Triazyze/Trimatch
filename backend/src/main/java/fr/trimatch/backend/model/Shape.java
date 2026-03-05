@@ -6,9 +6,10 @@ public abstract class Shape {
     private double x;
     private double y;
 
-    public Shape() {}
+    public Shape() {
+    }
 
-    public Shape (String shapeName, String shapeColor, double x, double y) {
+    public Shape(String shapeName, String shapeColor, double x, double y) {
         this.shapeName = shapeName;
         this.shapeColor = shapeColor;
         this.x = x;
@@ -36,11 +37,15 @@ public abstract class Shape {
         this.y = y;
     }
 
-    public String getShapePosition() {
-        return x + " " + y;
+    public double getShapePositionX() {
+        return x;
     }
 
+    public double getShapePositionY() {
+        return y;
+    }
 
     public abstract double calculateShapeArea();
+
     public abstract double calculateShapePerimeter();
 }

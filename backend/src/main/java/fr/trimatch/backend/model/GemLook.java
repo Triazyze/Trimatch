@@ -21,7 +21,13 @@ public class GemLook {
 
     // On ajoute la forme "s" à la liste de formes "shapes"
     public void addShape(Shape s) {
-        this.shapes.add(s);
+        if (s.getShapePositionX() < 0 || s.getShapePositionY() < 0) {
+            throw new IllegalArgumentException("Les coordonnées de la forme doivent etre supérieur ou égal à 0");
+        } else if (s.calculateShapeArea() <= 0 || s.calculateShapePerimeter() <= 0) {
+            throw new IllegalArgumentException("Les paramètres de la forme doivent etre supérieur à 0");
+        } else {
+            this.shapes.add(s);
+        }
     }
 
     public List<Shape> getShapes() {
