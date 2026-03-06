@@ -9,6 +9,11 @@ public abstract class Shape {
     public Shape() {
     }
 
+    public Shape(String shapeName, String shapeColor) {
+        this.shapeName = shapeName;
+        this.shapeColor = shapeColor;
+    }
+
     public Shape(String shapeName, String shapeColor, double x, double y) {
         this.shapeName = shapeName;
         this.shapeColor = shapeColor;

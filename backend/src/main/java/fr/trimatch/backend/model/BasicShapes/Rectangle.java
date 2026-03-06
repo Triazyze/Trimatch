@@ -10,13 +10,19 @@ public class Rectangle extends Shape {
         setWidth(width);
     }
 
+    public Rectangle(String shapeName, String shapeColor, double length, double width) {
+        super(shapeName, shapeColor);
+        setLength(length);
+        setWidth(width);
+    }
+
     public Rectangle(double length, double width) {
         setLength(length);
         setWidth(width);
     }
 
     public void setLength(double length) {
-        if (length < 0) {
+        if (length <= 0) {
             throw new IllegalArgumentException("Les parametres de la forme doivent etre superieur à 0");
         } else {
             this.length = length;
@@ -28,7 +34,7 @@ public class Rectangle extends Shape {
     }
 
     public void setWidth(double width) {
-        if (width < 0) {
+        if (width <= 0) {
             throw new IllegalArgumentException("Les parametres de la forme doivent etre superieur à 0");
         } else {
             this.width = width;
@@ -53,6 +59,6 @@ public class Rectangle extends Shape {
 
     @Override
     public String describeShape() {
-        return "Longueur du rectangle = " + length + " et largeur = " + width ;
+        return "Longueur du rectangle = " + length + " et largeur = " + width;
     }
 }

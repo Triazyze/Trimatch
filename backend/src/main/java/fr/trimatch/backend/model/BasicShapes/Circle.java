@@ -9,13 +9,18 @@ public class Circle extends Shape {
         setRadius(radius);
     }
 
+    public Circle(String shapeName, String shapeColor, double radius) {
+        super(shapeName, shapeColor);
+        setRadius(radius);
+    }
+
     // Constructeur juste avec le rayon du cercle
     public Circle(double radius) {
         setRadius(radius);
     }
 
     public void setRadius(double radius) {
-        if (radius < 0) {
+        if (radius <= 0) {
             throw new IllegalArgumentException("Les paramètres de la forme doivent etre supérieur à 0");
         } else {
             this.radius = radius;
@@ -39,7 +44,7 @@ public class Circle extends Shape {
     }
 
     @Override
-    public String describeShape(){
+    public String describeShape() {
         return "Rayon du cercle = " + radius;
     }
 

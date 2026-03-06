@@ -3,19 +3,22 @@ package fr.trimatch.backend.model.BasicShapes;
 public class TriangleEquilateral extends Shape {
     private double side;
 
-    // Constructeur crée à partir du constructeur mère. Utilise super.
     public TriangleEquilateral(String shapeName, String shapeColor, double x, double y, double side) {
         super(shapeName, shapeColor, x, y);
         setSide(side);
     }
 
-    // Constructeur par défaut sans paramètres
+    public TriangleEquilateral(String shapeName, String shapeColor, double side) {
+        super(shapeName, shapeColor);
+        setSide(side);
+    }
+
     public TriangleEquilateral(double side) {
         setSide(side);
     }
 
     public void setSide(double side) {
-        if (side < 0) {
+        if (side <= 0) {
             throw new IllegalArgumentException("Les parametres de la forme doivent etre superieur à 0");
         } else {
             this.side = side;
