@@ -1,35 +1,46 @@
 package fr.trimatch.backend.model.BasicShapes;
 
 public class Circle extends Shape {
-    private double circleRadius;
+    private double radius;
 
     // Constructeur crée à partir du constructeur mère. Utilise super.
-    public Circle(String shapeName, String shapeColor, double x, double y, double circleRadius) {
+    public Circle(String shapeName, String shapeColor, double x, double y, double radius) {
         super(shapeName, shapeColor, x, y);
-        this.circleRadius = circleRadius;
-    }
-    // Constructeur par défaut sans paramètres
-    public Circle() {}
-
-    public void setCircleRadius(double circleRadius) {
-        this.circleRadius = circleRadius;
+        setRadius(radius);
     }
 
-    public double getCircleRadius() {
-        return circleRadius;
+    // Constructeur juste avec le rayon du cercle
+    public Circle(double radius) {
+        setRadius(radius);
+    }
+
+    public void setRadius(double radius) {
+        if (radius < 0) {
+            throw new IllegalArgumentException("Les paramètres de la forme doivent etre supérieur à 0");
+        } else {
+            this.radius = radius;
+        }
+    }
+
+    public double getRadius() {
+        return radius;
     }
 
     @Override
     public double calculateShapeArea() {
-        double area = Math.PI * Math.pow(circleRadius, 2);
+        double area = Math.PI * Math.pow(radius, 2);
         return area;
     }
 
     @Override
     public double calculateShapePerimeter() {
-        double perimeter = 2 * Math.PI * circleRadius;
+        double perimeter = 2 * Math.PI * radius;
         return perimeter;
     }
-    
+
+    @Override
+    public String describeShape(){
+        return "Rayon du cercle = " + radius;
+    }
 
 }

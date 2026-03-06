@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import fr.trimatch.backend.model.BasicShapes.Circle;
 import fr.trimatch.backend.model.BasicShapes.Rectangle;
-import fr.trimatch.backend.model.BasicShapes.Triangle;
+import fr.trimatch.backend.model.BasicShapes.TriangleEquilateral;
 import fr.trimatch.backend.model.GemLook;
 
 // Rest Controller sert à faire des classes Spring Web
@@ -17,17 +17,17 @@ public class ShapeController {
 
     @GetMapping("/rond")
     public Circle createCircle() {
-        return new Circle();
+        return new Circle(4);
     }
 
     @GetMapping("/rectangle")
     public Rectangle createRectangle() {
-        return new Rectangle();
+        return new Rectangle(5,8);
     }
 
     @GetMapping("/triangle")
-    public Triangle createTriangle() {
-        return new Triangle();
+    public TriangleEquilateral createTriangle() {
+        return new TriangleEquilateral(7);
     }
 
     @GetMapping("/gemlook")

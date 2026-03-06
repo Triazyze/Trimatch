@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import fr.trimatch.backend.model.GemLook;
 import fr.trimatch.backend.model.BasicShapes.Circle;
 import fr.trimatch.backend.model.BasicShapes.Rectangle;
-import fr.trimatch.backend.model.BasicShapes.Triangle;
+import fr.trimatch.backend.model.BasicShapes.TriangleEquilateral;
 
 @SpringBootTest
 class GemLookTest {
@@ -47,9 +47,9 @@ class GemLookTest {
 	@Test
 	public void GIVEN_emptyGemLook_WHEN_addShapeWithNegativeParameter_THEN_returnError() {
 		GemLook gemLook = new GemLook();
-		Circle circle = new Circle("Cercle", "Rouge", 0, 5, -7);
 
 		assertThrows(IllegalArgumentException.class, () -> {
+			Circle circle = new Circle("Cercle", "Rouge", 0, 5, -7);
 			gemLook.addShape(circle);
 		});
 	}
@@ -59,7 +59,7 @@ class GemLookTest {
 		GemLook gemLook = new GemLook();
 		Circle circle = new Circle("Cercle", "Rouge", 0, 0, 6);
 		Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, 10, 10);
-		Triangle triangle = new Triangle("Triangle", "Jaune", 0, 0, 5);
+		TriangleEquilateral triangle = new TriangleEquilateral("Triangle", "Jaune", 0, 0, 5);
 
 		gemLook.addShape(circle);
 		gemLook.addShape(rectangle);
@@ -76,7 +76,7 @@ class GemLookTest {
 		GemLook gemLook = new GemLook();
 		Circle circle = new Circle("Cercle", "Rouge", 0, 0, 6);
 		Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, 10, 10);
-		Triangle triangle = new Triangle("Triangle", "Jaune", 0, 0, 5);
+		TriangleEquilateral triangle = new TriangleEquilateral("Triangle", "Jaune", 0, 0, 5);
 
 		gemLook.addShape(circle);
 		gemLook.addShape(rectangle);

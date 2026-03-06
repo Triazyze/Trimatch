@@ -33,8 +33,12 @@ public abstract class Shape {
     }
 
     public void setShapePosition(double x, double y) {
-        this.x = x;
-        this.y = y;
+        if (x <= 0 || y <= 0) {
+            throw new IllegalArgumentException("Les coordonnées de la forme doivent etre supérieur ou égal à 0");
+        } else {
+            this.x = x;
+            this.y = y;
+        }
     }
 
     public double getShapePositionX() {
@@ -44,6 +48,8 @@ public abstract class Shape {
     public double getShapePositionY() {
         return y;
     }
+
+    public abstract String describeShape();
 
     public abstract double calculateShapeArea();
 

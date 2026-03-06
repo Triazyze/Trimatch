@@ -1,44 +1,58 @@
 package fr.trimatch.backend.model.BasicShapes;
 
 public class Rectangle extends Shape {
-    private double rectangleLength;
-    private double rectangleWidth;
+    private double length;
+    private double width;
 
-    // Constructeur crée à partir du constructeur mère. Utilise super.
-    public Rectangle(String shapeName, String shapeColor, double x, double y, double rectangleLength, double rectangleWidth) {
+    public Rectangle(String shapeName, String shapeColor, double x, double y, double length, double width) {
         super(shapeName, shapeColor, x, y);
-        this.rectangleLength = rectangleLength;
-        this.rectangleWidth = rectangleWidth;
+        setLength(length);
+        setWidth(width);
     }
 
-    // Constructeur par défaut sans paramètres
-    public Rectangle() {}
-
-    public void setRectangleLength(double rectangleLength) {
-        this.rectangleLength = rectangleLength;
+    public Rectangle(double length, double width) {
+        setLength(length);
+        setWidth(width);
     }
 
-    public double getRectangleLength() {
-        return rectangleLength;
+    public void setLength(double length) {
+        if (length < 0) {
+            throw new IllegalArgumentException("Les parametres de la forme doivent etre superieur à 0");
+        } else {
+            this.length = length;
+        }
     }
 
-    public void setRectangleWidth(double rectangleWidth) {
-        this.rectangleWidth = rectangleWidth;
+    public double getLength() {
+        return length;
     }
 
-    public double getRectangleWidth() {
-        return rectangleWidth;
+    public void setWidth(double width) {
+        if (width < 0) {
+            throw new IllegalArgumentException("Les parametres de la forme doivent etre superieur à 0");
+        } else {
+            this.width = width;
+        }
+    }
+
+    public double getWidth() {
+        return width;
     }
 
     @Override
     public double calculateShapeArea() {
-        double area = rectangleLength * rectangleWidth;
+        double area = length * width;
         return area;
     }
 
     @Override
     public double calculateShapePerimeter() {
-        double perimeter = 2 * (rectangleLength + rectangleWidth);
+        double perimeter = 2 * (length + width);
         return perimeter;
+    }
+
+    @Override
+    public String describeShape() {
+        return "Longueur du rectangle = " + length + " et largeur = " + width ;
     }
 }

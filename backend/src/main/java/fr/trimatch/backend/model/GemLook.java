@@ -8,18 +8,13 @@ import java.util.ArrayList;
 
 public class GemLook {
     private long id;
-    private List<Shape> shapes = new ArrayList<>();
+    private final List<Shape> shapes = new ArrayList<>();
 
     public GemLook() {
     }
 
     public GemLook(long id) {
         this.id = id;
-    }
-
-    public GemLook(long id, List<Shape> shapes) {
-        this.id = id;
-        this.shapes = shapes;
     }
 
     // On ajoute la forme "s" à la liste de formes "shapes"
@@ -34,11 +29,7 @@ public class GemLook {
     }
 
     public List<Shape> getShapes() {
-        return shapes;
-    }
-
-    public void setShapes(List<Shape> shapes) {
-        this.shapes = shapes;
+        return List.copyOf(shapes);
     }
 
     public long getId() {
