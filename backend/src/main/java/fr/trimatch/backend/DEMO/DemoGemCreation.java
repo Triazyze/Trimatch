@@ -1,10 +1,7 @@
-package fr.trimatch.backend.Demo;
+package fr.trimatch.backend.DEMO;
 
 import fr.trimatch.backend.model.GemLook;
-import fr.trimatch.backend.model.BasicShapes.Circle;
-import fr.trimatch.backend.model.BasicShapes.Rectangle;
-import fr.trimatch.backend.model.BasicShapes.Shape;
-import fr.trimatch.backend.model.BasicShapes.TriangleEquilateral;
+import fr.trimatch.backend.model.BasicShapes.*;
 
 public class DemoGemCreation {
     public static void main(String[] args) {

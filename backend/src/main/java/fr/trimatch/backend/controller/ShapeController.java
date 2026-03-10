@@ -14,10 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import fr.trimatch.backend.model.BasicShapes.Shape;
-import fr.trimatch.backend.model.BasicShapes.Circle;
-import fr.trimatch.backend.model.BasicShapes.Rectangle;
-import fr.trimatch.backend.model.BasicShapes.TriangleEquilateral;
+import fr.trimatch.backend.model.BasicShapes.*;
 
 // Rest Controller sert à faire des classes Spring Web
 @RestController
@@ -61,7 +58,7 @@ public class ShapeController {
     // 3) Route GET qui récupère la forme à l'id précisé
     @GetMapping("/{id}")
     public Shape getShapeByid(@PathVariable int id) {
-        return shapes.get(id); // simplifié
+        return shapes.get(id);
     }
 
     // 4) Route PUT qui modifie la forme à l'id précisé
