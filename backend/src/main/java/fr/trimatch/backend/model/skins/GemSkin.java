@@ -1,20 +1,20 @@
 package fr.trimatch.backend.model.skins;
 
 import java.util.List;
-
-import fr.trimatch.backend.model.basicShapes.Shape;
-
 import java.util.ArrayList;
 
+import fr.trimatch.backend.model.basicShapes.*;
+
 public class GemSkin {
-    private long id;
+    private int id;
+    private String name;
     private final List<Shape> shapes = new ArrayList<>();
 
     public GemSkin() {
     }
 
-    public GemSkin(long id) {
-        this.id = id;
+    public GemSkin(String name) {
+        this.name = name;
     }
 
     // On ajoute la forme "s" à la liste de formes "shapes"
@@ -32,16 +32,24 @@ public class GemSkin {
         return List.copyOf(shapes);
     }
 
-    public long getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(int id) {
         this.id = id;
     }
 
     public int getShapesAmount() {
         return shapes.size();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     // On parcours la liste des fomes "shapes" et on ajoute l'aire de chaque forme

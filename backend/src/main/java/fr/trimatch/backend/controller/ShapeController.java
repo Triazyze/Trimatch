@@ -2,22 +2,16 @@ package fr.trimatch.backend.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import fr.trimatch.backend.dto.ShapeDTO;
 import fr.trimatch.backend.model.basicShapes.Shape;
 import fr.trimatch.backend.service.ShapeService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
-// Rest Controller sert à faire des classes Spring Web
+@Tag(name = "Shapes")
 @RestController
-
 @RequestMapping("/shapes")
 public class ShapeController {
 
@@ -35,8 +29,9 @@ public class ShapeController {
 
     // 2) Route POST qui ajouter une forme à la liste shapes
     @PostMapping
-    public Shape createShape(@RequestBody ShapeDTO request) {
-        return shapeService.create(request);
+    @ResponseStatus(HttpStatus.CREATED)
+    public Shape createShape(@RequestBody ShapeDTO shape) {
+        return shapeService.create(shape);
     }
 
     // 3) Route GET qui récupère la forme à l'id précisé
@@ -54,6 +49,7 @@ public class ShapeController {
 
     // 5) Route DELETE qui supprime la forme à l'id précisé
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteShape(@PathVariable int id) {
         shapeService.delete(id);
     }

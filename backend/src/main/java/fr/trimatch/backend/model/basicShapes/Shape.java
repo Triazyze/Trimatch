@@ -1,6 +1,7 @@
 package fr.trimatch.backend.model.basicShapes;
 
 public abstract class Shape {
+    private int id;
     private String shapeName;
     private String shapeColor;
     private double x;
@@ -19,6 +20,14 @@ public abstract class Shape {
         this.shapeColor = shapeColor;
         this.x = x;
         this.y = y;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public void setShapeName(String shapeName) {
@@ -55,4 +64,5 @@ public abstract class Shape {
     public abstract double calculateShapeArea();
 
     public abstract double calculateShapePerimeter();
+
 }
