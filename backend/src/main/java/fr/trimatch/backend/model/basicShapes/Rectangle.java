@@ -1,4 +1,4 @@
-package fr.trimatch.backend.model.BasicShapes;
+package fr.trimatch.backend.model.basicShapes;
 
 public class Rectangle extends Shape {
     private double length;

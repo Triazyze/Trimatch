@@ -5,14 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import fr.trimatch.backend.model.GemLook;
-import fr.trimatch.backend.model.BasicShapes.*;
+import fr.trimatch.backend.model.basicShapes.*;
+import fr.trimatch.backend.model.skins.GemSkin;
 
-class GemLookTest {
+class GemSkinTest {
 
 	@Test
 	public void GIVEN_emptyGemLook_WHEN_addShape_THEN_shapeAddedToGemLook() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 5, 5, 6);
 		;
 
@@ -23,7 +23,7 @@ class GemLookTest {
 
 	@Test
 	public void GIVEN_shapeInGemLook_WHEN_getShapeAmount_THEN_returnShapeAmount() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 5, 5, 6);
 		;
 
@@ -34,7 +34,7 @@ class GemLookTest {
 
 	@Test
 	public void GIVEN_emptyGemLook_WHEN_addShapeWithNegativePosition_THEN_throwIllegalArgumentException() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", -10, 5, 6);
 		Circle circle2 = new Circle("Cercle", "Rouge", 10, -5, 6);
 
@@ -48,16 +48,16 @@ class GemLookTest {
 	public void GIVEN_negativeParameter_WHEN_addShapeWithNegativeParameter_THEN_throwIllegalArgumentException() {
 
 		assertThrows(IllegalArgumentException.class, () -> {
-			Circle circle = new Circle("Cercle", "Rouge", 0, 5, -7);
-			Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, -10, 10);
-			TriangleEquilateral triangle = new TriangleEquilateral("Triangle", "Jaune", 0, 0, -5);
+			new Circle("Cercle", "Rouge", 0, 5, -7);
+			new Rectangle("Rectangle", "Vert", 0, 0, -10, 10);
+			new TriangleEquilateral("Triangle", "Jaune", 0, 0, -5);
 		});
 	}
 
 	// Creation d'une classe juste pour le test, donc il faut implémenter les methodes de shape
 	@Test
 	public void GIVEN_shapeWithZeroArea_WHEN_addShape_THEN_throwIllegalArgumentException() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 
 		Shape invalidShape = new Shape("Fake", "Gray", 0, 0) {
 			@Override
@@ -84,7 +84,7 @@ class GemLookTest {
 	@Test
 	public void GIVEN_validGemLook_WHEN_gettingGemLookId_THEN_returnGemLook() {
 		final int id = 0;
-		GemLook gemLook = new GemLook(id);
+		GemSkin gemLook = new GemSkin(id);
 		gemLook.setId(1);
 
 		assertEquals(1, gemLook.getId());
@@ -92,7 +92,7 @@ class GemLookTest {
 
 	@Test
 	public void GIVEN_shapeInGemLook_WHEN_calculateTotalArea_THEN_returnTotalArea() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 0, 0, 6);
 		Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, 10, 10);
 		TriangleEquilateral triangle = new TriangleEquilateral("Triangle", "Jaune", 0, 0, 5);
@@ -109,7 +109,7 @@ class GemLookTest {
 
 	@Test
 	public void GIVEN_shapeInGemLook_WHEN_calculateTotalPerimeter_THEN_returnTotalPerimeter() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 0, 0, 6);
 		Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, 10, 10);
 		TriangleEquilateral triangle = new TriangleEquilateral("Triangle", "Jaune", 0, 0, 5);
@@ -125,7 +125,7 @@ class GemLookTest {
 
 	@Test
 	public void GIVEN_emptyGemLook_WHEN_calculateTotalArea_THEN_returnZero() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 
 		double totalArea = 0;
 
@@ -134,7 +134,7 @@ class GemLookTest {
 
 	@Test
 	public void GIVEN_emptyGemLook_WHEN_calculateTotalPerimeter_THEN_returnZero() {
-		GemLook gemLook = new GemLook();
+		GemSkin gemLook = new GemSkin();
 
 		double totalPerimeter = 0;
 

@@ -1,4 +1,4 @@
-package fr.trimatch.backend.model.BasicShapes;
+package fr.trimatch.backend.model.basicShapes;
 
 public abstract class Shape {
     private String shapeName;
@@ -46,12 +46,8 @@ public abstract class Shape {
         }
     }
 
-    public double getShapePositionX() {
-        return x;
-    }
-
-    public double getShapePositionY() {
-        return y;
+    public ShapePosition getShapePosition() {
+        return new ShapePosition(x, y);
     }
 
     public abstract String describeShape();

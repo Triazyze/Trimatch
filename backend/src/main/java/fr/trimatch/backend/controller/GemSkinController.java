@@ -2,6 +2,8 @@ package fr.trimatch.backend.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import fr.trimatch.backend.model.basicShapes.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,13 +16,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import fr.trimatch.backend.model.BasicShapes.*;
-
 // Rest Controller sert à faire des classes Spring Web
 @RestController
 
 @RequestMapping("/gemlook")
-public class GemLookController {
+public class GemSkinController {
 
     // Crée une liste en RAM pour le test de l'api
     private final List<Shape> shapes = new ArrayList<>();

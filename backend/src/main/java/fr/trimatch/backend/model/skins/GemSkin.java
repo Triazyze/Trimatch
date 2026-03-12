@@ -1,25 +1,25 @@
-package fr.trimatch.backend.model;
+package fr.trimatch.backend.model.skins;
 
 import java.util.List;
 
-import fr.trimatch.backend.model.BasicShapes.Shape;
+import fr.trimatch.backend.model.basicShapes.Shape;
 
 import java.util.ArrayList;
 
-public class GemLook {
+public class GemSkin {
     private long id;
     private final List<Shape> shapes = new ArrayList<>();
 
-    public GemLook() {
+    public GemSkin() {
     }
 
-    public GemLook(long id) {
+    public GemSkin(long id) {
         this.id = id;
     }
 
     // On ajoute la forme "s" à la liste de formes "shapes"
     public void addShape(Shape s) {
-        if (s.getShapePositionX() < 0 || s.getShapePositionY() < 0) {
+        if (s.getShapePosition().x() < 0 || s.getShapePosition().y() < 0) {
             throw new IllegalArgumentException("Les coordonnées de la forme doivent etre supérieur ou égal à 0");
         } else if (s.calculateShapeArea() <= 0 || s.calculateShapePerimeter() <= 0) {
             throw new IllegalArgumentException("Les paramètres de la forme doivent etre supérieur à 0");

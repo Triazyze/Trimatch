@@ -1,4 +1,4 @@
-package fr.trimatch.backend.model.BasicShapes;
+package fr.trimatch.backend.model.basicShapes;
 
 public class Circle extends Shape {
     private double radius;

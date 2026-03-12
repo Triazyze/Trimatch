@@ -1,7 +1,7 @@
 package fr.trimatch.backend.DEMO;
 
-import fr.trimatch.backend.model.GemLook;
-import fr.trimatch.backend.model.BasicShapes.*;
+import fr.trimatch.backend.model.basicShapes.*;
+import fr.trimatch.backend.model.skins.GemSkin;
 
 public class DemoGemCreation {
     public static void main(String[] args) {
@@ -38,7 +38,7 @@ public class DemoGemCreation {
 
         // Ajout des formes
         System.out.println("--------------------------------------------");
-        GemLook rubis = new GemLook();
+        GemSkin rubis = new GemSkin();
         for (int i = 0; i < 1; i++) {
             rubis.addShape(c);
             rubis.addShape(r);
