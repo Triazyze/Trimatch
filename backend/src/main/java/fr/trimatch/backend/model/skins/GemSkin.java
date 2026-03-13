@@ -28,8 +28,28 @@ public class GemSkin {
         }
     }
 
+    // Met a jour une forme par id
+    public void updateShape(int id, Shape s) {
+        int shapeId = findShapeIndexById(id);
+        shapes.set(shapeId, s);
+    }
+
+    // Supprime une forme par id
+    public void deleteShape(int shapeId) {
+        shapes.remove(findShapeIndexById(shapeId));
+    }
+
     public List<Shape> getShapes() {
         return List.copyOf(shapes);
+    }
+
+    private int findShapeIndexById(int shapeId) {
+        for (int i = 0; i < shapes.size(); i++) {
+            if (shapes.get(i).getId() == shapeId) {
+                return i;
+            }
+        }
+        throw new IndexOutOfBoundsException("Aucune forme avec l'id: " + shapeId);
     }
 
     public int getId() {

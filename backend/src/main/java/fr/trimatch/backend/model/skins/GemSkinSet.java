@@ -6,7 +6,7 @@ import java.util.ArrayList;
 public class GemSkinSet {
     private int id;
     private String name;
-    private List<GemSkin> gemLooks = new ArrayList<>();
+    private List<GemSkin> gemSkins = new ArrayList<>();
 
     public GemSkinSet() {
     }
@@ -18,14 +18,14 @@ public class GemSkinSet {
     }
 
     // Set de gemmes avec gemmes
-    public GemSkinSet(int id, String name, List<GemSkin> gemLooks) {
+    public GemSkinSet(int id, String name, List<GemSkin> gemSkins) {
         this.id = id;
         this.name = name;
-        this.gemLooks = gemLooks;
+        this.gemSkins = gemSkins;
     }
 
-    public void addGemLook(GemSkin gl) {
-        this.gemLooks.add(gl);
+    public void addGemLook(GemSkin skin) {
+        this.gemSkins.add(skin);
     }
 
     public long getId() {
@@ -45,15 +45,15 @@ public class GemSkinSet {
     }
 
     public List<GemSkin> getGemLooks() {
-        return gemLooks;
+        return gemSkins;
     }
 
-    public void setGemLooks(List<GemSkin> gemLooks) {
-        this.gemLooks = gemLooks;
+    public void setGemSkin(List<GemSkin> gemSkins) {
+        this.gemSkins = gemSkins;
     }
 
-    public int getGemLooksAmount() {
-        return gemLooks.size();
+    public int getGemSkinsAmount() {
+        return gemSkins.size();
     }
 
 }

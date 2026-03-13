@@ -11,7 +11,7 @@ import fr.trimatch.backend.model.skins.GemSkin;
 class GemSkinTest {
 
 	@Test
-	public void GIVEN_emptyGemLook_WHEN_addShape_THEN_shapeAddedToGemLook() {
+	public void GIVEN_emptyGemSkin_WHEN_addShape_THEN_shapeAddedToGemLook() {
 		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 5, 5, 6);
 		;
@@ -22,7 +22,7 @@ class GemSkinTest {
 	}
 
 	@Test
-	public void GIVEN_shapeInGemLook_WHEN_getShapeAmount_THEN_returnShapeAmount() {
+	public void GIVEN_shapeInGemSkin_WHEN_getShapeAmount_THEN_returnShapeAmount() {
 		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 5, 5, 6);
 		;
@@ -33,7 +33,7 @@ class GemSkinTest {
 	}
 
 	@Test
-	public void GIVEN_emptyGemLook_WHEN_addShapeWithNegativePosition_THEN_throwIllegalArgumentException() {
+	public void GIVEN_emptyGemSkin_WHEN_addShapeWithNegativePosition_THEN_throwIllegalArgumentException() {
 		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", -10, 5, 6);
 		Circle circle2 = new Circle("Cercle", "Rouge", 10, -5, 6);
@@ -82,16 +82,16 @@ class GemSkinTest {
 	}
 
 	@Test
-	public void GIVEN_validGemLook_WHEN_gettingGemLookId_THEN_returnGemLook() {
-		final int id = 0;
-		GemSkin gemLook = new GemSkin(id);
+	public void GIVEN_validGemLook_WHEN_gettingGemSkinName_THEN_returnGemSkin() {
+		final String name = "Gemme de feu";
+		GemSkin gemLook = new GemSkin(name);
 		gemLook.setId(1);
 
-		assertEquals(1, gemLook.getId());
+		assertEquals("Gemme de feu", gemLook.getName());
 	}
 
 	@Test
-	public void GIVEN_shapeInGemLook_WHEN_calculateTotalArea_THEN_returnTotalArea() {
+	public void GIVEN_shapeInGemSkin_WHEN_calculateTotalArea_THEN_returnTotalArea() {
 		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 0, 0, 6);
 		Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, 10, 10);
@@ -108,7 +108,7 @@ class GemSkinTest {
 	}
 
 	@Test
-	public void GIVEN_shapeInGemLook_WHEN_calculateTotalPerimeter_THEN_returnTotalPerimeter() {
+	public void GIVEN_shapeInGemSkin_WHEN_calculateTotalPerimeter_THEN_returnTotalPerimeter() {
 		GemSkin gemLook = new GemSkin();
 		Circle circle = new Circle("Cercle", "Rouge", 0, 0, 6);
 		Rectangle rectangle = new Rectangle("Rectangle", "Vert", 0, 0, 10, 10);
@@ -124,7 +124,7 @@ class GemSkinTest {
 	}
 
 	@Test
-	public void GIVEN_emptyGemLook_WHEN_calculateTotalArea_THEN_returnZero() {
+	public void GIVEN_emptyGemSkin_WHEN_calculateTotalArea_THEN_returnZero() {
 		GemSkin gemLook = new GemSkin();
 
 		double totalArea = 0;
@@ -133,7 +133,7 @@ class GemSkinTest {
 	}
 
 	@Test
-	public void GIVEN_emptyGemLook_WHEN_calculateTotalPerimeter_THEN_returnZero() {
+	public void GIVEN_emptyGemSkin_WHEN_calculateTotalPerimeter_THEN_returnZero() {
 		GemSkin gemLook = new GemSkin();
 
 		double totalPerimeter = 0;

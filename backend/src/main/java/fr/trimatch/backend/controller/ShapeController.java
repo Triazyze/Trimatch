@@ -23,8 +23,8 @@ public class ShapeController {
 
     // 1) Route GET qui récupère les formes dans la liste shapes (Initialement vide)
     @GetMapping
-    public List<Shape> getAllShapes() {
-        return shapeService.getAll();
+    public List<Shape> getAll() {
+        return shapeService.getAllShapes();
     }
 
     // 2) Route POST qui ajouter une forme à la liste shapes

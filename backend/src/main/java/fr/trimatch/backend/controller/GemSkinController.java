@@ -5,14 +5,15 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import fr.trimatch.backend.dto.GemSkinDTO;
+import fr.trimatch.backend.dto.GemSkinCreateDTO;
+import fr.trimatch.backend.dto.GemSkinResponseDTO;
 import fr.trimatch.backend.dto.ShapeDTO;
 import fr.trimatch.backend.model.basicShapes.Shape;
 import fr.trimatch.backend.model.skins.GemSkin;
 import fr.trimatch.backend.service.GemSkinService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@Tag(name = "GemSkins")
+@Tag(name = "Skin de gemme")
 @RestController
 @RequestMapping("/gemskins")
 public class GemSkinController {
@@ -23,26 +24,46 @@ public class GemSkinController {
         this.gemSkinService = gemSkinService;
     }
 
-    // 1) GET /gemskins -> liste sobre (id, nb formes)
     @GetMapping
-    public List<GemSkinDTO> getAllGemSkins() {
-        return gemSkinService.getAllSummaries();
+    public List<GemSkinResponseDTO> getAllGemSkins() {
+        return gemSkinService.getAll();
     }
 
-    // 2) POST /gemskins -> creer une composition
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public GemSkin createGemSkin(@RequestBody GemSkinDTO request) {
-        return gemSkinService.create(request);
+    public GemSkin createGemSkin(@RequestBody GemSkinCreateDTO request) {
+        return gemSkinService.createSkin(request);
     }
 
-    // 3) POST /gemskins/{id}/shapes -> ajouter une forme a une composition
+    @PutMapping("/{id}")
+    public GemSkin updateGemSkin(@PathVariable int id, @RequestBody GemSkinCreateDTO request) {
+        return gemSkinService.updateSkin(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGemSkin(@PathVariable int id) {
+        gemSkinService.deleteSkin(id);
+    }
+
     @PostMapping("/{id}/shapes")
+    @ResponseStatus(HttpStatus.CREATED)
     public GemSkin addShapeToGemSkin(@PathVariable int id, @RequestBody ShapeDTO request) {
         return gemSkinService.addShape(id, request);
     }
 
-    // 4) GET /gemskins/{id}/shapes -> recuperer les formes d'une composition
+    @PutMapping("/{id}/shapes/{shapeId}")
+    public GemSkin updateShapeInGemSkin(@PathVariable int id, @PathVariable int shapeId,
+            @RequestBody ShapeDTO request) {
+        return gemSkinService.updateShape(id, shapeId, request);
+    }
+
+    @DeleteMapping("/{id}/shapes/{shapeId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteShapeInGemSkin(@PathVariable int id, @PathVariable int shapeId) {
+        gemSkinService.deleteShape(id, shapeId);
+    }
+
     @GetMapping("/{id}/shapes")
     public List<Shape> getShapesOfGemSkin(@PathVariable int id) {
         return gemSkinService.getShapes(id);

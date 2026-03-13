@@ -1,5 +1,5 @@
 package fr.trimatch.backend.dto;
 
-public record GemSkinDTO(
+public record GemSkinCreateDTO(
         String name) {
 }
