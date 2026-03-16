@@ -1,5 +1,10 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("RECTANGLE")
 public class Rectangle extends Shape {
     private double length;
     private double width;

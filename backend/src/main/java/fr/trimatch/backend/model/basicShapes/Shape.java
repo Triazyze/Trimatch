@@ -1,11 +1,24 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import fr.trimatch.backend.model.skins.GemSkin;
+import jakarta.persistence.*;
+
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "shape_type")
 public abstract class Shape {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String shapeName;
     private String shapeColor;
     private double x;
     private double y;
+
+    @ManyToOne
+    @JoinColumn(name = "gem_skin_id")
+    private GemSkin gemSkin;
 
     public Shape() {
     }

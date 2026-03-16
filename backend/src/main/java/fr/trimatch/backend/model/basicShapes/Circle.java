@@ -1,5 +1,10 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("CIRCLE")
 public class Circle extends Shape {
     private double radius;
 

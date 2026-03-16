@@ -1,5 +1,10 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("TRIANGLE")
 public class TriangleEquilateral extends Shape {
     private double side;
 

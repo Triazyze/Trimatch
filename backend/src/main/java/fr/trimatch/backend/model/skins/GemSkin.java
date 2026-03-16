@@ -4,10 +4,17 @@ import java.util.List;
 import java.util.ArrayList;
 
 import fr.trimatch.backend.model.basicShapes.*;
+import jakarta.persistence.*;
 
+@Entity
 public class GemSkin {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String name;
+    
+    @OneToMany(mappedBy = "gemSkin", cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<Shape> shapes = new ArrayList<>();
 
     public GemSkin() {
