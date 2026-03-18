@@ -4,7 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import fr.trimatch.backend.dto.ShapeDTO;
+import fr.trimatch.backend.dto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.repository.ShapeRepository;
 
@@ -16,25 +17,30 @@ public class ShapeService {
         this.shapeRepository = shapeRepository;
     }
 
-    public List<Shape> getAll() {
-        return shapeRepository.findAll();
+    public List<ShapeResponseDTO> getAll() {
+        List<Shape> shapes = shapeRepository.findAll();
+        return shapes.stream().map(Shape::buildShapeResponseDTO).toList();
     }
 
-    public Shape getById(int id) {
-        return shapeRepository.findById(id).orElseThrow(() -> new IndexOutOfBoundsException("Forme introuvable"));
-    }
-
-    public Shape create(ShapeDTO shapeDTO) {
-        Shape s = buildShape(shapeDTO);
-        return shapeRepository.save(s);
-    }
-
-    public Shape update(int id, ShapeDTO shapeDTO) {
+    public ShapeResponseDTO getById(int id) {
         Shape s = shapeRepository.findById(id).orElseThrow(() -> new IndexOutOfBoundsException("Forme introuvable"));
-        Shape sUpdate = buildShape(shapeDTO);
+        return s.buildShapeResponseDTO();
+    }
+
+    public ShapeResponseDTO create(ShapeCreateDTO dto) {
+        Shape s = buildShape(dto);
+        Shape sSaved = shapeRepository.save(s);
+        return sSaved.buildShapeResponseDTO();
+    }
+
+    public ShapeResponseDTO update(int id, ShapeCreateDTO dto) {
+        Shape s = shapeRepository.findById(id).orElseThrow(() -> new IndexOutOfBoundsException("Forme introuvable"));
+
+        Shape sUpdate = buildShape(dto);
         sUpdate.setId(s.getId());
 
-        return shapeRepository.save(sUpdate);
+        Shape sSaved = shapeRepository.save(sUpdate);
+        return sSaved.buildShapeResponseDTO();
     }
 
     public void delete(int id) {
@@ -51,7 +57,7 @@ public class ShapeService {
     }
 
     // Construit une forme selon le type demande
-    public Shape buildShape(ShapeDTO shapeDTO) {
+    public Shape buildShape(ShapeCreateDTO shapeDTO) {
         if (shapeDTO == null) {
             throw new IllegalArgumentException("La requete ne doit pas etre nulle");
         }
@@ -63,16 +69,16 @@ public class ShapeService {
         switch (key) {
             case "circle" -> {
                 requireNonNull(shapeDTO.radius(), "Rayon du cercle requis");
-                return new Circle(shapeDTO.name(), shapeDTO.color(), shapeDTO.radius());
+                return new Circle(shapeDTO.name(), shapeDTO.color(), shapeDTO.radius(), shapeDTO.x(), shapeDTO.y());
             }
             case "rectangle" -> {
                 requireNonNull(shapeDTO.length(), "Longueur du rectangle requis");
                 requireNonNull(shapeDTO.width(), "Largeur du rectangle requise");
-                return new Rectangle(shapeDTO.name(), shapeDTO.color(), shapeDTO.length(), shapeDTO.width());
+                return new Rectangle(shapeDTO.name(), shapeDTO.color(), shapeDTO.length(), shapeDTO.width(), shapeDTO.x(), shapeDTO.y());
             }
             case "triangle" -> {
                 requireNonNull(shapeDTO.side(), "Côté du triangle requis");
-                return new TriangleEquilateral(shapeDTO.name(), shapeDTO.color(), shapeDTO.side());
+                return new TriangleEquilateral(shapeDTO.name(), shapeDTO.color(), shapeDTO.side(), shapeDTO.x(), shapeDTO.y());
             }
             default -> throw new IllegalArgumentException("Type de forme invalide");
         }

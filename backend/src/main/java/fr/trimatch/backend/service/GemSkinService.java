@@ -6,7 +6,8 @@ import org.springframework.stereotype.Service;
 
 import fr.trimatch.backend.dto.GemSkinCreateDTO;
 import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.ShapeDTO;
+import fr.trimatch.backend.dto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.model.skins.GemSkin;
 import fr.trimatch.backend.repository.GemSkinRepository;
@@ -37,23 +38,25 @@ public class GemSkinService {
                 .orElseThrow(() -> new IndexOutOfBoundsException("Aucun skin de gemme avec l'id: " + id));
     }
 
-    public GemSkin createSkin(GemSkinCreateDTO GemSkinDTO) {
+    public GemSkinResponseDTO createSkin(GemSkinCreateDTO GemSkinDTO) {
         if (GemSkinDTO == null || GemSkinDTO.name() == null || GemSkinDTO.name().isBlank()) {
             throw new IllegalArgumentException("Le nom du skin de la gemme est requis.");
         }
         GemSkin skin = new GemSkin();
         skin.setName(GemSkinDTO.name());
-        return gemSkinRepository.save(skin);
+        GemSkin saved = gemSkinRepository.save(skin);
+        return saved.buildGemSkinResponseDTO();
     }
 
-    public GemSkin updateSkin(int id, GemSkinCreateDTO GemSkinDTO) {
+    public GemSkinResponseDTO updateSkin(int id, GemSkinCreateDTO GemSkinDTO) {
         if (GemSkinDTO == null || GemSkinDTO.name() == null || GemSkinDTO.name().isBlank()) {
             throw new IllegalArgumentException("Le nom du skin de la gemme est requis.");
         }
         GemSkin skin = gemSkinRepository.findById(id)
                 .orElseThrow(() -> new IndexOutOfBoundsException("Aucun skin de gemme avec l'id: " + id));
         skin.setName(GemSkinDTO.name());
-        return gemSkinRepository.save(skin);
+        GemSkin saved = gemSkinRepository.save(skin);
+        return saved.buildGemSkinResponseDTO();
     }
 
     public void delete(int id) {
@@ -63,21 +66,23 @@ public class GemSkinService {
         gemSkinRepository.deleteById(id);
     }
 
-    public GemSkin createShape(int id, ShapeDTO shapeDTO) {
+    public GemSkinResponseDTO createShape(int id, ShapeCreateDTO shapeDTO) {
         GemSkin skin = getById(id);
         Shape shape = shapeService.buildShape(shapeDTO);
         shape.setGemSkin(skin);
         skin.addShape(shape);
-        return gemSkinRepository.save(skin);
+        GemSkin saved = gemSkinRepository.save(skin);
+        return saved.buildGemSkinResponseDTO();
     }
 
-    public GemSkin updateShape(int id, int shapeId, ShapeDTO shapeDTO) {
+    public GemSkinResponseDTO updateShape(int id, int shapeId, ShapeCreateDTO shapeDTO) {
         GemSkin skin = getById(id);
         Shape shape = shapeService.buildShape(shapeDTO);
         shape.setId(shapeId);
         shape.setGemSkin(skin);
         skin.updateShape(shapeId, shape);
-        return gemSkinRepository.save(skin);
+        GemSkin saved = gemSkinRepository.save(skin);
+        return saved.buildGemSkinResponseDTO();
     }
 
     public void deleteShape(int id, int shapeId) {
@@ -86,8 +91,11 @@ public class GemSkinService {
         gemSkinRepository.save(skin);
     }
 
-    public List<Shape> getShapes(int id) {
-        return getById(id).getShapes();
+    public List<ShapeResponseDTO> getShapes(int id) {
+        return getById(id).getShapes()
+                .stream()
+                .map(Shape::buildShapeResponseDTO)
+                .toList();
     }
 
 }

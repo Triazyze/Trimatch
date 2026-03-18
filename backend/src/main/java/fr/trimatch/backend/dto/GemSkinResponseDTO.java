@@ -1,7 +1,7 @@
 package fr.trimatch.backend.dto;
 
 public record GemSkinResponseDTO(
-        Integer id,
+        Integer gemSkinid,
         String name,
         Integer shapeAmount) {
 }

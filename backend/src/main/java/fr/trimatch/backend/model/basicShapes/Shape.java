@@ -1,5 +1,6 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.model.skins.GemSkin;
 import jakarta.persistence.*;
 
@@ -85,5 +86,7 @@ public abstract class Shape {
     public abstract double calculateShapeArea();
 
     public abstract double calculateShapePerimeter();
+
+    public abstract ShapeResponseDTO buildShapeResponseDTO();
 
 }

@@ -7,9 +7,8 @@ import org.springframework.web.bind.annotation.*;
 
 import fr.trimatch.backend.dto.GemSkinCreateDTO;
 import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.ShapeDTO;
-import fr.trimatch.backend.model.basicShapes.Shape;
-import fr.trimatch.backend.model.skins.GemSkin;
+import fr.trimatch.backend.dto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.service.GemSkinService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -31,12 +30,12 @@ public class GemSkinController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public GemSkin createGemSkin(@RequestBody GemSkinCreateDTO request) {
+    public GemSkinResponseDTO createGemSkin(@RequestBody GemSkinCreateDTO request) {
         return gemSkinService.createSkin(request);
     }
 
     @PutMapping("/{id}")
-    public GemSkin updateGemSkin(@PathVariable int id, @RequestBody GemSkinCreateDTO request) {
+    public GemSkinResponseDTO updateGemSkin(@PathVariable int id, @RequestBody GemSkinCreateDTO request) {
         return gemSkinService.updateSkin(id, request);
     }
 
@@ -48,13 +47,13 @@ public class GemSkinController {
 
     @PostMapping("/{id}/shapes")
     @ResponseStatus(HttpStatus.CREATED)
-    public GemSkin addShapeToGemSkin(@PathVariable int id, @RequestBody ShapeDTO request) {
+    public GemSkinResponseDTO addShapeToGemSkin(@PathVariable int id, @RequestBody ShapeCreateDTO request) {
         return gemSkinService.createShape(id, request);
     }
 
     @PutMapping("/{id}/shapes/{shapeId}")
-    public GemSkin updateShapeInGemSkin(@PathVariable int id, @PathVariable int shapeId,
-            @RequestBody ShapeDTO request) {
+    public GemSkinResponseDTO updateShapeInGemSkin(@PathVariable int id, @PathVariable int shapeId,
+            @RequestBody ShapeCreateDTO request) {
         return gemSkinService.updateShape(id, shapeId, request);
     }
 
@@ -65,7 +64,7 @@ public class GemSkinController {
     }
 
     @GetMapping("/{id}/shapes")
-    public List<Shape> getShapesOfGemSkin(@PathVariable int id) {
+    public List<ShapeResponseDTO> getShapesOfGemSkin(@PathVariable int id) {
         return gemSkinService.getShapes(id);
     }
 }

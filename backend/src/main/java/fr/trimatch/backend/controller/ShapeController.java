@@ -5,8 +5,8 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import fr.trimatch.backend.dto.ShapeDTO;
-import fr.trimatch.backend.model.basicShapes.Shape;
+import fr.trimatch.backend.dto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.service.ShapeService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -23,27 +23,26 @@ public class ShapeController {
 
     // 1) Route GET qui récupère les formes dans la liste shapes (Initialement vide)
     @GetMapping
-    public List<Shape> getAllShapes() {
+    public List<ShapeResponseDTO> getAllShapes() {
         return shapeService.getAll();
     }
 
     // 2) Route POST qui ajouter une forme à la liste shapes
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Shape createShape(@RequestBody ShapeDTO shape) {
+    public ShapeResponseDTO createShape(@RequestBody ShapeCreateDTO shape) {
         return shapeService.create(shape);
     }
 
     // 3) Route GET qui récupère la forme à l'id précisé
     @GetMapping("/{id}")
-    public Shape getShapeByid(@PathVariable int id) {
+    public ShapeResponseDTO getShapeByid(@PathVariable int id) {
         return shapeService.getById(id);
     }
 
     // 4) Route PUT qui modifie la forme à l'id précisé
     @PutMapping("/{id}")
-    public Shape updateShape(@PathVariable int id,
-            @RequestBody ShapeDTO request) {
+    public ShapeResponseDTO updateShape(@PathVariable int id, @RequestBody ShapeCreateDTO request) {
         return shapeService.update(id, request);
     }
 

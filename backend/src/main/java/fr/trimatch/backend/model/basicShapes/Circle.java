@@ -1,5 +1,6 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
@@ -54,6 +55,22 @@ public class Circle extends Shape {
     @Override
     public String describeShape() {
         return "Rayon du cercle = " + radius;
+    }
+
+    @Override
+    public ShapeResponseDTO buildShapeResponseDTO() {
+        ShapeResponseDTO s = new ShapeResponseDTO(
+                this.getId(),
+                this.getGemSkin() != null ? this.getGemSkin().getId() : null,
+                this.getShapeName(),
+                this.getShapeColor(),
+                this.getShapePosition().x(),
+                this.getShapePosition().y(),
+                this.getRadius(),
+                null,
+                null,
+                null);
+        return s;
     }
 
 }

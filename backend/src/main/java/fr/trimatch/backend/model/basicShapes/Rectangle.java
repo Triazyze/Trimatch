@@ -1,5 +1,6 @@
 package fr.trimatch.backend.model.basicShapes;
 
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
@@ -68,5 +69,21 @@ public class Rectangle extends Shape {
     @Override
     public String describeShape() {
         return "Longueur du rectangle = " + length + " et largeur = " + width;
+    }
+
+    @Override
+    public ShapeResponseDTO buildShapeResponseDTO() {
+        ShapeResponseDTO s = new ShapeResponseDTO(
+                this.getId(),
+                this.getGemSkin() != null ? this.getGemSkin().getId() : null,
+                this.getShapeName(),
+                this.getShapeColor(),
+                this.getShapePosition().x(),
+                this.getShapePosition().y(),
+                null,
+                this.getLength(),
+                this.getWidth(),
+                null);
+        return s;
     }
 }

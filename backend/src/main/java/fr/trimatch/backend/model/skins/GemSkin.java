@@ -3,6 +3,9 @@ package fr.trimatch.backend.model.skins;
 import java.util.List;
 import java.util.ArrayList;
 
+import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
+import fr.trimatch.backend.dto.GemSkinResponseDTO;
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import jakarta.persistence.*;
 
@@ -13,7 +16,7 @@ public class GemSkin {
     private int id;
 
     private String name;
-    
+
     @OneToMany(mappedBy = "gemSkin", cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<Shape> shapes = new ArrayList<>();
 
@@ -95,6 +98,27 @@ public class GemSkin {
             totalPerimeter += shape.calculateShapePerimeter();
         }
         return totalPerimeter;
+    }
+
+    public GemSkinResponseDTO buildGemSkinResponseDTO() {
+        GemSkinResponseDTO s = new GemSkinResponseDTO(
+                this.getId(),
+                this.getName(),
+                this.getShapesAmount());
+        return s;
+    }
+
+    public GemSkinDetailResponseDTO buildGemSkinDetailResponseDTO() {
+        List<ShapeResponseDTO> shapeDtos = this.getShapes()
+                .stream()
+                .map(Shape::buildShapeResponseDTO)
+                .toList();
+        GemSkinDetailResponseDTO s = new GemSkinDetailResponseDTO(
+                this.getId(),
+                this.getName(),
+                this.getShapesAmount(),
+                shapeDtos);
+        return s;
     }
 
 }
