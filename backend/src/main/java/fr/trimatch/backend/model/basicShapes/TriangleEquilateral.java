@@ -8,6 +8,9 @@ import jakarta.persistence.Entity;
 public class TriangleEquilateral extends Shape {
     private double side;
 
+    public TriangleEquilateral() {
+    }
+
     public TriangleEquilateral(String shapeName, String shapeColor, double x, double y, double side) {
         super(shapeName, shapeColor, x, y);
         setSide(side);

@@ -8,6 +8,9 @@ import jakarta.persistence.Entity;
 public class Circle extends Shape {
     private double radius;
 
+    public Circle() {
+    }
+
     // Constructeur crée à partir du constructeur mère. Utilise super.
     public Circle(String shapeName, String shapeColor, double x, double y, double radius) {
         super(shapeName, shapeColor, x, y);

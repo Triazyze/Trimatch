@@ -9,6 +9,9 @@ public class Rectangle extends Shape {
     private double length;
     private double width;
 
+    public Rectangle() {
+    }
+
     public Rectangle(String shapeName, String shapeColor, double x, double y, double length, double width) {
         super(shapeName, shapeColor, x, y);
         setLength(length);

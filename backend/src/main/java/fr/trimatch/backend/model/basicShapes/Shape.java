@@ -60,7 +60,7 @@ public abstract class Shape {
     }
 
     public void setShapePosition(double x, double y) {
-        if (x <= 0 || y <= 0) {
+        if (x < 0 || y < 0) {
             throw new IllegalArgumentException("Les coordonnées de la forme doivent etre supérieur ou égal à 0");
         } else {
             this.x = x;
@@ -70,6 +70,14 @@ public abstract class Shape {
 
     public ShapePosition getShapePosition() {
         return new ShapePosition(x, y);
+    }
+
+    public GemSkin getGemSkin() {
+        return gemSkin;
+    }
+
+    public void setGemSkin(GemSkin gemSkin) {
+        this.gemSkin = gemSkin;
     }
 
     public abstract String describeShape();

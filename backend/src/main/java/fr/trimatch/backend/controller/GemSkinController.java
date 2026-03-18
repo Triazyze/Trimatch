@@ -43,13 +43,13 @@ public class GemSkinController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteGemSkin(@PathVariable int id) {
-        gemSkinService.deleteSkin(id);
+        gemSkinService.delete(id);
     }
 
     @PostMapping("/{id}/shapes")
     @ResponseStatus(HttpStatus.CREATED)
     public GemSkin addShapeToGemSkin(@PathVariable int id, @RequestBody ShapeDTO request) {
-        return gemSkinService.addShape(id, request);
+        return gemSkinService.createShape(id, request);
     }
 
     @PutMapping("/{id}/shapes/{shapeId}")

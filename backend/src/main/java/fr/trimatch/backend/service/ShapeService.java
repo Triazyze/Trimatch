@@ -12,21 +12,21 @@ import fr.trimatch.backend.repository.ShapeRepository;
 public class ShapeService {
     private final ShapeRepository shapeRepository;
 
-    ShapeService(ShapeRepository shapeRepository) {
+    public ShapeService(ShapeRepository shapeRepository) {
         this.shapeRepository = shapeRepository;
     }
 
-    public List<Shape> getAllShapes() {
+    public List<Shape> getAll() {
         return shapeRepository.findAll();
+    }
+
+    public Shape getById(int id) {
+        return shapeRepository.findById(id).orElseThrow(() -> new IndexOutOfBoundsException("Forme introuvable"));
     }
 
     public Shape create(ShapeDTO shapeDTO) {
         Shape s = buildShape(shapeDTO);
         return shapeRepository.save(s);
-    }
-
-    public Shape getById(int id) {
-        return shapeRepository.findById(id).orElseThrow(() -> new IndexOutOfBoundsException("Forme introuvable"));
     }
 
     public Shape update(int id, ShapeDTO shapeDTO) {
