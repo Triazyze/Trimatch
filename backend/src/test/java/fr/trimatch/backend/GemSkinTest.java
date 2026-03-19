@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.model.skins.GemSkin;
 
@@ -73,6 +74,11 @@ class GemSkinTest {
 			@Override
 			public double calculateShapePerimeter() {
 				return 10;
+			}
+
+			@Override
+			public ShapeResponseDTO buildShapeResponseDTO() {
+				throw new UnsupportedOperationException("Unimplemented method 'buildShapeResponseDTO'");
 			}
 		};
 

@@ -1,14 +1,15 @@
-cd johannvalle-trimatch
-# 1. Backend (Maven/Spring)
+# TriMatch — Match‑3
+
+Jeu de match‑3 avec personnalisation des gemmes (formes, skins, sets) et API REST.
+
+## Tech
+- Java 17
+- Spring Boot
+- Hibernate / JPA
+- MariaDB
+
+## Lancer en dev
+```bash
 cd backend
-mvn clean install   # Compile + télécharge les libraries (H2, Spring, etc...)
-
-# 2. Frontend
-cd ../frontend
-npm install         # Regénère node_modules
-npm start           # Lance sur :3000
-
-# 3. Global (root)
-cd ..               # Retour root
-git status          # Vérifie .gitignore
-
+./mvnw spring-boot:run
+```
