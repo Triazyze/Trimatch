@@ -1,11 +1,23 @@
 package fr.trimatch.backend.model.skins;
 
 import java.util.List;
+
+import fr.trimatch.backend.dto.GemSkinResponseDTO;
+import fr.trimatch.backend.dto.GemSkinSetResponseDTO;
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 
+@Entity
 public class GemSkinSet {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String name;
+
+    @ManyToMany
+    @JoinTable(name = "gem_skin_set_skins", joinColumns = @JoinColumn(name = "gem_skin_set_id"), inverseJoinColumns = @JoinColumn(name = "gem_skin_id"))
     private List<GemSkin> gemSkins = new ArrayList<>();
 
     public GemSkinSet() {
@@ -24,11 +36,20 @@ public class GemSkinSet {
         this.gemSkins = gemSkins;
     }
 
-    public void addGemLook(GemSkin skin) {
-        this.gemSkins.add(skin);
+    public void addGemSkin(GemSkin skin) {
+        if (!this.gemSkins.contains(skin)) {
+            this.gemSkins.add(skin);
+            skin.getGemSkinSets().add(this);
+        }
     }
 
-    public long getId() {
+    public void removeGemSkin(GemSkin skin) {
+        if (this.gemSkins.remove(skin)) {
+            skin.getGemSkinSets().remove(this);
+        }
+    }
+
+    public int getId() {
         return id;
     }
 
@@ -44,7 +65,7 @@ public class GemSkinSet {
         this.name = name;
     }
 
-    public List<GemSkin> getGemLooks() {
+    public List<GemSkin> getGemSkins() {
         return gemSkins;
     }
 
@@ -54,6 +75,18 @@ public class GemSkinSet {
 
     public int getGemSkinsAmount() {
         return gemSkins.size();
+    }
+
+    public GemSkinSetResponseDTO buildGemSkinSetResponseDTO() {
+        List<GemSkinResponseDTO> gemSkinsDTO = this.getGemSkins()
+                .stream()
+                .map(GemSkin::buildGemSkinResponseDTO)
+                .toList();
+        GemSkinSetResponseDTO s = new GemSkinSetResponseDTO(
+                this.getId(),
+                this.getName(),
+                gemSkinsDTO);
+        return s;
     }
 
 }

@@ -20,6 +20,9 @@ public class GemSkin {
     @OneToMany(mappedBy = "gemSkin", cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<Shape> shapes = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "gemSkins")
+    private List<GemSkinSet> gemSkinSets = new ArrayList<>();
+
     public GemSkin() {
     }
 
@@ -119,6 +122,24 @@ public class GemSkin {
                 this.getShapesAmount(),
                 shapeDtos);
         return s;
+    }
+
+    // Pour les set de skins de gemmes
+    public void addToSet(GemSkinSet set) {
+        if (!this.gemSkinSets.contains(set)) {
+            this.gemSkinSets.add(set);
+            set.getGemSkins().add(this);
+        }
+    }
+
+    public void removeFromSet(GemSkinSet set) {
+        if (this.gemSkinSets.remove(set)) {
+            set.getGemSkins().remove(this);
+        }
+    }
+
+    public List<GemSkinSet> getGemSkinSets() {
+        return gemSkinSets;
     }
 
 }

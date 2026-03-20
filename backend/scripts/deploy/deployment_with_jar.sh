@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 set -e
 
+set -a
+source .env
+set +a
+
 # =========================
 # Configuration (modifiable)
 # =========================
 JAR_PATH="backend-0.0.1-SNAPSHOT.jar"
 API_PORT="8080"
 
-DB_HOST="localhost"
-DB_PORT="3306"
-DB_NAME="trimatch"
-DB_USER="johann"
-DB_PASS="trimatch123"
+DB_HOST=$SPRING_DATASOURCE_HOST
+DB_PORT=$SPRING_DATASOURCE_PORT
+DB_NAME=$SPRING_DATASOURCE_NAME
+DB_USER=$SPRING_DATASOURCE_USERNAME
+DB_PASS=$SPRING_DATASOURCE_PASSWORD
 
 # =========================
 # Helpers

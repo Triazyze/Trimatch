@@ -4,7 +4,26 @@ Ce document explique comment déployer l’API Spring Boot sur une **autre machi
 
 ---
 
-## 1) Prérequis côté serveur
+## 1) Préparer le `.env` (en local)
+
+Le script charge automatiquement `.env` (il lit `SPRING_DATASOURCE_HOST`, `PORT`, `NAME`, `USERNAME`, `PASSWORD`).
+Modifiez donc le fichier `.env` **sur votre machine** avant de l’envoyer au serveur :
+
+```bash
+SPRING_DATASOURCE_HOST=localhost
+SPRING_DATASOURCE_PORT=3306
+SPRING_DATASOURCE_NAME=trimatch
+SPRING_DATASOURCE_USERNAME=johann
+SPRING_DATASOURCE_PASSWORD=trimatch123
+```
+
+Si nécessaire, ajustez aussi en local dans `backend/scripts/deploy/deployment_with_jar.sh` :
+```bash
+JAR_PATH="backend-0.0.1-SNAPSHOT.jar"
+API_PORT="8080"
+```
+
+## 2) Prérequis côté serveur
 
 - Accès SSH au serveur
 - Un JAR de l’API déjà compilé
@@ -13,67 +32,46 @@ Ce document explique comment déployer l’API Spring Boot sur une **autre machi
 
 ---
 
-## 2) Construire le JAR
+## 3) Construire le JAR
 
-Depuis le dossier du projet :
+Depuis le dossier du projet (le wrapper Maven est dans `backend/`) :
 
 ```bash
+cd backend
 ./mvnw -DskipTests package
 ```
 
 Le JAR est généré dans :
 ```
-target/*.jar
+backend/target/*.jar
 ```
 
 ---
 
-## 3) Envoyer le JAR sur le serveur
-
-Exemple de transfert:
+## 4) Se connecter au serveur et créer le dossier
 
 ```bash
-scp target/*.jar user@IP:/home/user/Documents/trimatch/backend.jar
+ssh user@IP
+mkdir -p /home/user/Documents/johannvalle-trimatch
+exit
+```
+
+## 5) Envoyer le JAR, le script et le fichier `.env` sur le serveur
+
+Exemple de transfert (adaptez le nom du JAR si besoin) :
+
+```bash
+scp backend/target/*.jar user@IP:/home/user/Documents/johannvalle-trimatch/backend-0.0.1-SNAPSHOT.jar
+scp backend/scripts/deploy/deployment_with_jar.sh user@IP:/home/user/Documents/johannvalle-trimatch/
+scp .env user@IP:/home/user/Documents/johannvalle-trimatch/
 ```
 
 ---
 
-## 4) Copier le script de déploiement
-
-Le script créé est :
-```
-scripts/deploy/deployment_with_jar.sh
-```
-
-Copiez-le aussi sur le serveur, par exemple :
+## 6) Revenir en SSH et lancer le script
 
 ```bash
-scp scripts/deploy/deployment_with_jar.sh user@IP:/home/user/Documents/trimatch/
-```
-
----
-
-## 5) Modifier les variables du script
-
-Sur le serveur, ouvre le script et adapte ces variables :
-
-```bash
-JAR_PATH="/home/user/Documents/trimatch/backend.jar"
-API_PORT="8080"
-
-DB_HOST="localhost"
-DB_PORT="3306"
-DB_NAME="trimatch"
-DB_USER="johann"
-DB_PASS="trimatch123"
-```
-
----
-
-## 6) Lancer le script
-
-```bash
-cd /home/user/Documents/trimatch
+cd /home/user/Documents/johannvalle-trimatch
 bash deployment_with_jar.sh
 ```
 
@@ -97,7 +95,7 @@ api.pid
 
 ## 7) Modifier le port de l’API
 
-Pour changer le port, modifie la variable :
+Pour changer le port, modifiez la variable :
 ```
 API_PORT="8081"
 ```
@@ -110,21 +108,19 @@ Le script relancera l’API sur ce port.
 
 Depuis le serveur :
 ```
-curl http://localhost:8080/health
+curl http://localhost:8080/swagger-ui/index.html
 ```
 
 Ou depuis une autre machine (remplace l’IP) :
 ```
-curl http://IP_DU_SERVEUR:8080
+curl http://IP_DU_SERVEUR:8080/swagger-ui/index.html
 ```
 
 ---
 
 ## 9) À savoir (important)
 
-- Le projet utilise `spring.jpa.hibernate.ddl-auto=create`.  
-  Cela **recrée les tables à chaque démarrage**.
-  Si l'on souhaite **conserver les données**, remplace par `update`.
+- Le projet utilise `spring.jpa.hibernate.ddl-auto=update`, ce qui **conserve les données**.
 
 - `data.sql` est exécuté automatiquement au démarrage grâce à :
   `SPRING_SQL_INIT_MODE=always` (dans le script).
@@ -142,11 +138,15 @@ kill $(cat api.pid)
 ## 11) Résumé rapide (commandes utiles)
 
 ```bash
+cd backend
 ./mvnw -DskipTests package
-scp target/*.jar user@IP:/home/user/Documents/trimatch/backend.jar
-scp scripts/deploy/deployment_with_jar.sh user@IP:/home/user/Documents/trimatch/
 ssh user@IP
-cd /home/user/Documents/trimatch
+mkdir -p /home/user/Documents/johannvalle-trimatch
+exit
+scp backend/target/*.jar user@IP:/home/user/Documents/johannvalle-trimatch/backend-0.0.1-SNAPSHOT.jar
+scp backend/scripts/deploy/deployment_with_jar.sh user@IP:/home/user/Documents/johannvalle-trimatch/
+scp .env user@IP:/home/user/Documents/johannvalle-trimatch/
+ssh user@IP
+cd /home/user/Documents/johannvalle-trimatch
 bash deployment_with_jar.sh
 ```
-
