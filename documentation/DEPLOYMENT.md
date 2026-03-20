@@ -4,7 +4,14 @@ Ce document explique comment déployer l’API Spring Boot sur une **autre machi
 
 ---
 
-## 1) Préparer le `.env` (en local)
+## 1) Prérequis côté serveur
+
+- Accès SSH au serveur
+- Commande `apt` installée
+
+ ---
+
+## 2) Préparer le `.env` (en local)
 
 Le script charge automatiquement `.env` (il lit `SPRING_DATASOURCE_HOST`, `PORT`, `NAME`, `USERNAME`, `PASSWORD`).
 Modifiez donc le fichier `.env` **sur votre machine** avant de l’envoyer au serveur :
@@ -23,14 +30,6 @@ JAR_PATH="backend-0.0.1-SNAPSHOT.jar"
 API_PORT="8080"
 ```
 
-## 2) Prérequis côté serveur
-
-- Accès SSH au serveur
-- Un JAR de l’API déjà compilé
-- MariaDB installé ou installable via `apt`
-- Java 17 (minimum)
-
----
 
 ## 3) Construire le JAR
 
@@ -45,8 +44,6 @@ Le JAR est généré dans :
 ```
 backend/target/*.jar
 ```
-
----
 
 ## 4) Se connecter au serveur et créer le dossier
 
@@ -65,8 +62,6 @@ scp backend/target/*.jar user@IP:/home/user/Documents/johannvalle-trimatch/backe
 scp backend/scripts/deploy/deployment_with_jar.sh user@IP:/home/user/Documents/johannvalle-trimatch/
 scp .env user@IP:/home/user/Documents/johannvalle-trimatch/
 ```
-
----
 
 ## 6) Revenir en SSH et lancer le script
 
@@ -91,19 +86,6 @@ Le PID est dans :
 api.pid
 ```
 
----
-
-## 7) Modifier le port de l’API
-
-Pour changer le port, modifiez la variable :
-```
-API_PORT="8081"
-```
-
-Le script relancera l’API sur ce port.
-
----
-
 ## 8) Vérifier que l’API tourne
 
 Depuis le serveur :
@@ -118,16 +100,7 @@ curl http://IP_DU_SERVEUR:8080/swagger-ui/index.html
 
 ---
 
-## 9) À savoir (important)
-
-- Le projet utilise `spring.jpa.hibernate.ddl-auto=update`, ce qui **conserve les données**.
-
-- `data.sql` est exécuté automatiquement au démarrage grâce à :
-  `SPRING_SQL_INIT_MODE=always` (dans le script).
-
----
-
-## 10) Arrêter l’API
+## 9) Arrêter l’API
 
 ```bash
 kill $(cat api.pid)
@@ -135,7 +108,7 @@ kill $(cat api.pid)
 
 ---
 
-## 11) Résumé rapide (commandes utiles)
+# Résumé rapide (commandes utiles)
 
 ```bash
 cd backend
@@ -150,3 +123,12 @@ ssh user@IP
 cd /home/user/Documents/johannvalle-trimatch
 bash deployment_with_jar.sh
 ```
+
+# À savoir (important)
+
+- Le projet utilise `spring.jpa.hibernate.ddl-auto=update`, ce qui **conserve les données**.
+
+- `data.sql` est exécuté automatiquement au démarrage grâce à :
+  `SPRING_SQL_INIT_MODE=always` (dans le script).
+
+---
