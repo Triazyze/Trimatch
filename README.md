@@ -8,6 +8,10 @@ Jeu de match‑3 avec personnalisation des gemmes (formes, skins, sets) et API R
 - Hibernate / JPA
 - MariaDB
 
+## Docs
+- Architecture : `documentation/ARCHITECTURE.md`
+- Déploiement (JAR) : `documentation/DEPLOYMENT.md`
+
 ## Dépendances (Ubuntu)
 ```bash
 sudo apt-get update -y
@@ -32,6 +36,19 @@ Avant de lancer le projet, chargez le fichier `.env` dans le shell courant :
 set -a
 source .env
 set +a
+```
+
+## Lancer en dev (script)
+Ce script :
+- vérifie/installe les dépendances
+- démarre MariaDB
+- crée la base si besoin
+- charge le `.env`
+- lance le backend
+Il nécessite `sudo` si MariaDB/Java ne sont pas déjà installés.
+
+```bash
+bash backend/scripts/dev/run_dev.sh
 ```
 
 ## Lancer en dev
