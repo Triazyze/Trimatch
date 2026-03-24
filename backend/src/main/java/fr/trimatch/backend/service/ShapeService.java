@@ -1,6 +1,7 @@
 package fr.trimatch.backend.service;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,7 @@ public class ShapeService {
     }
 
     public ShapeResponseDTO create(ShapeCreateDTO dto) {
-        Shape s = buildShape(dto);
+        Shape s = Objects.requireNonNull(buildShape(dto));
         Shape sSaved = shapeRepository.save(s);
         return sSaved.buildShapeResponseDTO();
     }
@@ -36,7 +37,7 @@ public class ShapeService {
     public ShapeResponseDTO update(int id, ShapeCreateDTO dto) {
         Shape s = shapeRepository.findById(id).orElseThrow(() -> new IndexOutOfBoundsException("Forme introuvable"));
 
-        Shape sUpdate = buildShape(dto);
+        Shape sUpdate = Objects.requireNonNull(buildShape(dto));
         sUpdate.setId(s.getId());
 
         Shape sSaved = shapeRepository.save(sUpdate);

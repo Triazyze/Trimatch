@@ -1,3 +1,61 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: rgba(52, 25, 25, 0.859);
+    color: #ffffff;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen;
+  }
+  .page {
+    @apply mx-auto max-w-6xl px-6 py-10;
+  }
+  .page-grid {
+    @apply grid gap-6 lg:grid-cols-[1.2fr_0.8fr];
+  }
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-white/5 p-6;
+  }
+  .panel-title {
+    @apply text-lg font-semibold;
+  }
+  .panel-title-lg {
+    @apply text-xl font-semibold;
+  }
+  .panel-text {
+    @apply text-sm text-white/70;
+  }
+  .panel-muted {
+    @apply text-sm text-white/40;
+  }
+  .panel-divider {
+    @apply rounded-xl border border-dashed border-white/20;
+  }
+  .btn-ghost {
+    @apply rounded-lg border border-white/20 px-3 py-2 text-sm hover:border-white/40;
+  }
+  .list-item {
+    @apply rounded-lg border border-white/10 px-3 py-2;
+  }
+  .row-item {
+    @apply flex items-center justify-between rounded-lg border border-white/10 px-3 py-2;
+  }
+}
