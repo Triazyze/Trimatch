@@ -16,3 +16,9 @@ export type GemSkin = {
   name: string
   shapeAmount: number
 }
+
+export type GemSet = {
+  gemSkinSetId: number
+  name: string
+}
+

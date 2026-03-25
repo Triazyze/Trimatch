@@ -1,3 +1,4 @@
+// src/router/index.ts (ou ton fichier actuel)
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import EditionView from '../views/EditorView.vue'
@@ -8,12 +9,20 @@ import GemmeSetView from '../views/GemSetView.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name:'menu', component: HomeView },
-    { path: '/edit', name:'edition', component: EditionView },
-    { path: '/game', name:'jouer', component: GameView },
-    { path: '/edit/gem/:id', name: 'gemme-edition', component: GemmeFormView },
-    { path: '/edit/gemset/:id', name: 'gemmeset-edition', component: GemmeSetView },
+    { path: '/', name:'menu', component: HomeView, meta: { title: 'Menu' } },
+    { path: '/edit', name:'edition', component: EditionView, meta: { title: 'Édition' } },
+    { path: '/game', name:'jouer', component: GameView, meta: { title: 'Jeu' } },
+    { path: '/edit/gem/:id', name:'gemme-edition', component: GemmeFormView, meta: { title: 'Éditer Gemme' } },
+    { path: '/edit/gemset/:id', name:'gemmeset-edition', component: GemmeSetView, meta: { title: 'Éditer Gemset' } },
   ],
+})
+
+// Hook global
+router.afterEach((to) => {
+  const baseTitle = 'TriMatch'
+  document.title = to.meta.title
+    ? `${to.meta.title} | ${baseTitle}`
+    : baseTitle
 })
 
 export default router

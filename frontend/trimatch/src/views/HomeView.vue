@@ -2,12 +2,12 @@
 import Navbar from '../components/NavBar.vue';
 import { ref, onMounted } from 'vue';
 import type { GemSkin } from '../types/types';
-import { fetchAPIData } from '../services/api';
+import { getAPIData } from '../services/api';
 
 const gemSkin = ref<GemSkin[]>([])
 
 onMounted(async () => {
-  gemSkin.value = await fetchAPIData<GemSkin[]>('/gemskins')
+  gemSkin.value = await getAPIData<GemSkin[]>('/gemskins')
 })
 
 </script>
