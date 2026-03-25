@@ -34,6 +34,11 @@ public class GemSkinSetService {
                 .orElseThrow(() -> new IndexOutOfBoundsException("Aucun set de gemmes avec l'id: " + id));
     }
 
+    public GemSkinSetResponseDTO getSet(int id) {
+        GemSkinSet set = getById(id);
+        return set.buildGemSkinSetResponseDTO();
+    }
+
     public GemSkinSetResponseDTO createSet(GemSkinSetCreateDTO gemSkinSetDTO) {
         if (gemSkinSetDTO == null || gemSkinSetDTO.name() == null || gemSkinSetDTO.name().isBlank()) {
             throw new IllegalArgumentException("Le nom du set de gemmes est requis.");

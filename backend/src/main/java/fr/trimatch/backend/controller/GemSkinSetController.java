@@ -27,6 +27,11 @@ public class GemSkinSetController {
         return gemSkinSetService.getAll();
     }
 
+    @GetMapping("/{id}")
+    public GemSkinSetResponseDTO getGemSkinSet(@PathVariable int id) {
+        return gemSkinSetService.getSet(id);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public GemSkinSetResponseDTO createGemSkinSet(@RequestBody GemSkinSetCreateDTO request) {

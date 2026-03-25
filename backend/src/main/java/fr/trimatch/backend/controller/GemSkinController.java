@@ -67,4 +67,10 @@ public class GemSkinController {
     public List<ShapeResponseDTO> getShapesOfGemSkin(@PathVariable int id) {
         return gemSkinService.getShapes(id);
     }
+
+    @GetMapping("/{id}")
+    public GemSkinResponseDTO getGemSkin(@PathVariable int id) {
+        return gemSkinService.getSkin(id);
+    }
+
 }

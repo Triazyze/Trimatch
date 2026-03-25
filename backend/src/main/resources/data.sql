@@ -25,7 +25,7 @@ INSERT IGNORE INTO gem_skin_set_skins (gem_skin_set_id, gem_skin_id) VALUES (1, 
 INSERT IGNORE INTO gem_skin_set_skins (gem_skin_set_id, gem_skin_id) VALUES (1, 5);
 
 INSERT IGNORE INTO shape (shape_type, shape_name, shape_color, x, y, radius, gem_skin_id)
-VALUES ('CIRCLE', 'circle', 'yellow', 1, 1, 50, 3);
+VALUES ('CIRCLE', 'circle', 'yellow', 0, 0, 50, 3);
 
 INSERT IGNORE INTO shape (shape_type, shape_name, shape_color, x, y, length, width, gem_skin_id)
 VALUES ('RECTANGLE', 'rectangle', 'green', 0, 0, 100, 100, 4);

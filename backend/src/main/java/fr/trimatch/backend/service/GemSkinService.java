@@ -98,4 +98,9 @@ public class GemSkinService {
                 .toList();
     }
 
+    public GemSkinResponseDTO getSkin(int id) {
+        GemSkin skin = getById(id);
+        return skin.buildGemSkinResponseDTO();
+    }
+
 }
