@@ -5,9 +5,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import fr.trimatch.backend.dto.GemSkinCreateDTO;
+import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
 import fr.trimatch.backend.dto.GemSkinResponseDTO;
 import fr.trimatch.backend.dto.ShapeCreateDTO;
-import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.model.skins.GemSkin;
 import fr.trimatch.backend.repository.GemSkinRepository;
@@ -91,16 +91,9 @@ public class GemSkinService {
         gemSkinRepository.save(skin);
     }
 
-    public List<ShapeResponseDTO> getShapes(int id) {
-        return getById(id).getShapes()
-                .stream()
-                .map(Shape::buildShapeResponseDTO)
-                .toList();
-    }
-
-    public GemSkinResponseDTO getSkin(int id) {
+    public GemSkinDetailResponseDTO getSkin(int id) {
         GemSkin skin = getById(id);
-        return skin.buildGemSkinResponseDTO();
+        return skin.buildGemSkinDetailResponseDTO();
     }
 
 }

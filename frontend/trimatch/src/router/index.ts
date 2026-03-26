@@ -4,7 +4,7 @@ import HomeView from '../views/HomeView.vue'
 import EditionView from '../views/EditorView.vue'
 import GameView from '../views/GameView.vue'
 import GemmeFormView from '../views/GemSkinView.vue'
-import GemmeSetView from '../views/GemSetView.vue'
+import GemmeSetView from '../views/GemSkinSetView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -13,7 +13,7 @@ const router = createRouter({
     { path: '/edit', name:'edition', component: EditionView, meta: { title: 'Édition' } },
     { path: '/game', name:'jouer', component: GameView, meta: { title: 'Jeu' } },
     { path: '/edit/gem/:id', name:'gemme-edition', component: GemmeFormView, meta: { title: 'Éditer Gemme' } },
-    { path: '/edit/gemset/:id', name:'gemmeset-edition', component: GemmeSetView, meta: { title: 'Éditer Gemset' } },
+    { path: '/edit/gemskinset/:id', name:'gemmeset-edition', component: GemmeSetView, meta: { title: 'Éditer Set de gemmes' } },
   ],
 })
 

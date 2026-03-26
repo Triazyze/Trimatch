@@ -5,15 +5,14 @@ import { useRoute } from 'vue-router'
 import type { GemSkin, Shape } from '../types/types'
 import { getAPIData } from '../services/api'
 
-const gemSkin = ref<GemSkin | null>(null)
-const serverShapes = ref<Shape[] | null>(null)
-const draftShapes = ref<Shape[] | null>(null)
+const gemSkinServer = ref<GemSkin | null>(null)
+const gemSkinDraft = ref<GemSkin | null>(null)
 const route = useRoute()
-const id = Number(route.params.id)
+const gemId = Number(route.params.id)
 
 onMounted(async () => {
-  gemSkin.value = await getAPIData<GemSkin>(`/gemskins/${id}`)
-  serverShapes.value = await getAPIData<Shape[]>(`/gemskins/${id}/shapes`)
+  gemSkinServer.value = await getAPIData<GemSkin>(`/gemskins/${gemId}`)
+  gemSkinDraft.value = JSON.parse(JSON.stringify(gemSkinServer.value))
 })
 
 // Permet de calculier les points pour construire un triangle
@@ -22,8 +21,50 @@ function trianglePoints(shape: Shape) {
   const height = (side * Math.sqrt(3)) / 2
   const x = shape.x
   const y = shape.y
-  return `${x},${y + height} ${x + side}, ${y + height}, ${x + side / 2}, ${y}`
+  return `${x},${y + height} ${x + side}, ${y + height} ${x + side / 2}, ${y}`
 }
+
+const selectedId = ref<number | null>(null)
+const selectedShape = ref<Shape | null>(null)
+
+function selectShape(shape: Shape) {
+  selectedId.value = shape.shapeId
+  selectedShape.value = shape
+}
+
+function addShape(type: 'circle' | 'rectangle' | 'triangle') {
+  const newShape: Shape = {
+    shapeId: Date.now(),
+    gemSkinId: gemSkinDraft.value?.gemSkinId ?? 0,
+    name: type,
+    color: '#FFFFFF',
+    x: 10,
+    y: 10,
+    radius: null,
+    length: null,
+    width: null,
+    side: null,
+  }
+
+  if (type === 'circle') {
+    newShape.radius = 15
+  } else if (type === 'rectangle') {
+    newShape.length = 20
+    newShape.width = 20
+  } else {
+    newShape.side = 30
+  }
+
+  gemSkinDraft.value?.shapes.push(newShape)
+}
+
+function removeShape() {
+  const id = selectedId.value
+  if (id == null || !gemSkinDraft.value) return
+
+  gemSkinDraft.value.shapes = gemSkinDraft.value.shapes.filter(s => s.shapeId !== id)
+}
+
 </script>
 
 <template>
@@ -36,13 +77,14 @@ function trianglePoints(shape: Shape) {
         <div class="canvas-shell">
           <div class="canvas-frame">
             <svg class="canvas-stage" viewBox="0 0 100 100">
-              <g v-for="shape in serverShapes" :key="shape.shapeId">
+              <g v-for="shape in gemSkinDraft?.shapes" :key="shape.shapeId">
                 <circle
                   v-if="shape.name === 'circle'"
                   :cx="shape.x + (shape.radius ?? 0)"
                   :cy="shape.y + (shape.radius ?? 0)"
                   :r="shape.radius ?? 0"
                   :fill="shape.color"
+                  @click="selectShape(shape)"
                 />
                 <rect
                   v-else-if="shape.name === 'rectangle'"
@@ -51,11 +93,13 @@ function trianglePoints(shape: Shape) {
                   :width="shape.length ?? 0"
                   :height="shape.width ?? 0"
                   :fill="shape.color"
+                  @click="selectShape(shape)"
                 />
                 <polygon
                   v-else-if="shape.name === 'triangle'"
                   :points="trianglePoints(shape)"
                   :fill="shape.color"
+                  @click="selectShape(shape)"
                 />
               </g>
             </svg>
@@ -65,7 +109,7 @@ function trianglePoints(shape: Shape) {
 
       <section class="grid gap-6">
         <div class="panel">
-          <h2 class="panel-title">Gemme actuelle: {{ gemSkin?.name }}</h2>
+          <h2 class="panel-title">Gemme actuelle: {{ gemSkinDraft?.name }}</h2>
           <div class="editor-actions">
             <button class="btn-ghost">Vider le canva</button>
             <button class="btn-ghost">Retour en arrière</button>
@@ -77,41 +121,98 @@ function trianglePoints(shape: Shape) {
           <h2 class="panel-title">Formes disponibles</h2>
           <ul class="panel-text mt-4 grid grid-cols-2 gap-3">
             <li class="list-item">
-              <svg viewBox="0 0 50 50" width="32" height="32" style="display: block; margin: auto">
-                <circle cx="25" cy="25" r="12" fill="white" />
-              </svg>
+              <button @click="addShape('circle')" style="display: block; margin: auto">
+                <svg viewBox="0 0 50 50" width="32" height="32">
+                  <circle cx="25" cy="25" r="12" fill="white" />
+                </svg>
+              </button>
             </li>
 
             <li class="list-item">
-              <svg viewBox="0 0 50 50" width="32" height="32" style="display: block; margin: auto">
-                <polygon points="25 10, 40 40, 10 40" fill="white" />
-              </svg>
+              <button @click="addShape('triangle')" style="display: block; margin: auto">
+                <svg viewBox="0 0 50 50" width="32" height="32">
+                  <polygon points="25 10, 40 40, 10 40" fill="white" />
+                </svg>
+              </button>
             </li>
 
             <li class="list-item">
-              <svg viewBox="0 0 50 50" width="32" height="32" style="display: block; margin: auto">
-                <rect x="13" y="13" width="24" height="24" fill="white" />
-              </svg>
+              <button @click="addShape('rectangle')" style="display: block; margin: auto">
+                <svg viewBox="0 0 50 50" width="32" height="32">
+                  <rect x="13" y="13" width="24" height="24" fill="white" />
+                </svg>
+              </button>
             </li>
           </ul>
         </div>
 
         <div class="panel">
-          <h2 class="panel-title">Proprietes</h2>
+          <h2 class="panel-title">Propriétés de la forme</h2>
+          <button @click=removeShape() class="btn-ghost">Supprimer la forme</button>
           <div class="panel-text mt-4 grid gap-3">
             <div class="row-item">
               <span>Couleur</span>
-              <span class="text-white/50">#00B3FF</span>
+              <input
+                v-if="selectedShape"
+                type="color"
+                class="text-white/50"
+                v-model="selectedShape.color"
+              />
             </div>
             <div class="row-item">
               <span>Taille</span>
-              <span class="text-white/50">64 px</span>
+              <input
+                v-if="selectedShape?.name === 'circle'"
+                type="range"
+                min="1"
+                max="100"
+                class="text-white/50"
+                v-model.number="selectedShape.radius"
+              />
+              <div v-else-if="selectedShape?.name === 'rectangle'">
+                <input
+                  type="range"
+                  min="1"
+                  max="100"
+                  class="text-white/50"
+                  v-model.number="selectedShape.length"
+                />
+                <input
+                  type="range"
+                  min="1"
+                  max="100"
+                  class="text-white/50"
+                  v-model.number="selectedShape.width"
+                />
+              </div>
+              <input
+                v-else-if="selectedShape?.name === 'triangle'"
+                type="range"
+                min="1"
+                max="100"
+                class="text-white/50"
+                v-model.number="selectedShape.side"
+              />
             </div>
             <div class="row-item">
               <span>Position X</span>
-              <span class="text-white/50">0</span>
+              <input
+                type="range"
+                min="1"
+                max="100"
+                v-if="selectedShape"
+                class="text-white/50"
+                v-model.number="selectedShape.x"
+              />
               <span>Position Y</span>
-              <span class="text-white/50">0</span>
+              <input
+                type="range"
+                min="1"
+                max="100"
+                v-if="selectedShape"
+                class="text-white/50"
+                v-model.number="selectedShape.y"
+              />
             </div>
           </div>
         </div>

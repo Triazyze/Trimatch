@@ -1,15 +1,15 @@
 <script lang="ts" setup>
 import Navbar from '../components/NavBar.vue'
 import { ref, onMounted } from 'vue'
-import type { GemSet, GemSkin } from '../types/types'
+import type { GemSkinSet, GemSkin } from '../types/types'
 import { getAPIData, sendAPIData } from '../services/api'
 
 const gemSkins = ref<GemSkin[]>([])
-const gemSets = ref<GemSet[]>([])
+const gemSkinSets = ref<GemSkinSet[]>([])
 
 onMounted(async () => {
   gemSkins.value = await getAPIData<GemSkin[]>('/gemskins')
-  gemSets.value = await getAPIData<GemSet[]>('/gemskinsets')
+  gemSkinSets.value = await getAPIData<GemSkinSet[]>('/gemskinsets')
 })
 
 async function createGemSkin() {
@@ -19,6 +19,15 @@ async function createGemSkin() {
   const created = await sendAPIData<GemSkin>('/gemskins', 'POST', { name })
 
   gemSkins.value.push(created)
+}
+
+async function createGemSkinSet() {
+  const name = prompt('Nom du set ?')
+  if (!name) return
+
+  const created = await sendAPIData<GemSkinSet>('/gemskinsets', 'POST', { name })
+
+  gemSkinSets.value.push(created)
 }
 </script>
 
@@ -46,17 +55,17 @@ async function createGemSkin() {
       <div class="section-header mt-10">
         <h2 class="panel-title-lg">Edition de set de gemmes</h2>
         <div class="section-actions">
-          <button class="btn-ghost" @click="createGemSkin()">Créer nouvelle gemme</button>
+          <button class="btn-ghost" @click="createGemSkinSet()">Créer nouveau set</button>
         </div>
       </div>
       <div class="card-list">
         <RouterLink
-          v-for="gemSet in gemSets"
-          :key="gemSet.gemSkinSetId"
+          v-for="gemSkinSet in gemSkinSets"
+          :key="gemSkinSet.gemSkinSetId"
           class="card-link"
-          :to="{ name: 'gemme-edition', params: { id: gemSet.gemSkinSetId } }"
+          :to="{ name: 'gemmeset-edition', params: { id: gemSkinSet.gemSkinSetId } }"
         >
-          {{ gemSet.name }}
+          {{ gemSkinSet.name }}
         </RouterLink>
       </div>
     </main>

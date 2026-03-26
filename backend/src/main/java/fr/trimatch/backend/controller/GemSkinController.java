@@ -6,9 +6,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import fr.trimatch.backend.dto.GemSkinCreateDTO;
+import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
 import fr.trimatch.backend.dto.GemSkinResponseDTO;
 import fr.trimatch.backend.dto.ShapeCreateDTO;
-import fr.trimatch.backend.dto.ShapeResponseDTO;
 import fr.trimatch.backend.service.GemSkinService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -63,13 +63,8 @@ public class GemSkinController {
         gemSkinService.deleteShape(id, shapeId);
     }
 
-    @GetMapping("/{id}/shapes")
-    public List<ShapeResponseDTO> getShapesOfGemSkin(@PathVariable int id) {
-        return gemSkinService.getShapes(id);
-    }
-
     @GetMapping("/{id}")
-    public GemSkinResponseDTO getGemSkin(@PathVariable int id) {
+    public GemSkinDetailResponseDTO getGemSkin(@PathVariable int id) {
         return gemSkinService.getSkin(id);
     }
 
