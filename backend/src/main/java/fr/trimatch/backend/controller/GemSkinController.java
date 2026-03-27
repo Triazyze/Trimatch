@@ -9,6 +9,7 @@ import fr.trimatch.backend.dto.GemSkinCreateDTO;
 import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
 import fr.trimatch.backend.dto.GemSkinResponseDTO;
 import fr.trimatch.backend.dto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.ShapeUpdateDTO;
 import fr.trimatch.backend.service.GemSkinService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -66,6 +67,13 @@ public class GemSkinController {
     @GetMapping("/{id}")
     public GemSkinDetailResponseDTO getGemSkin(@PathVariable int id) {
         return gemSkinService.getSkin(id);
+    }
+
+    @PutMapping("/{id}/shapes")
+    public GemSkinDetailResponseDTO replaceShapes(
+            @PathVariable int id,
+            @RequestBody List<ShapeUpdateDTO> shapes) {
+        return gemSkinService.replaceShapes(id, shapes);
     }
 
 }

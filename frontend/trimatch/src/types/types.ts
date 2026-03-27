@@ -1,5 +1,5 @@
 export type Shape = {
-  shapeId: number
+  shapeId: number | null
   gemSkinId: number
   name: string
   color: string
@@ -9,12 +9,15 @@ export type Shape = {
   length: number | null
   width: number | null
   side: number | null
+  localId?: number
 }
 
 export type GemSkin = {
   gemSkinId: number
   name: string
   shapeAmount: number
+  totalArea: number,
+  totalPerimeter: number,
   shapes: Shape[]
 }
 

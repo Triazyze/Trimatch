@@ -13,10 +13,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="min-h-screen">
     <Navbar />
 
-    <main class="page page-grid">
+    <main class="page grid gap-4 sm:grid-cols-2">
         <RouterLink class="btn-ghost" to="/edit">Edition</RouterLink>
         <RouterLink class="btn-ghost" to="/game">Jouer</RouterLink>
     </main>

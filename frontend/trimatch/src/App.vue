@@ -1,5 +1,5 @@
 <template>
-  <div class="app-shell">
+  <div class="min-h-screen">
     <Navbar />
     <main class="page">
       <RouterView />

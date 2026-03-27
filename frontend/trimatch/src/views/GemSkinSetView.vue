@@ -18,10 +18,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="min-h-screen">
     <Navbar />
 
-    <main class="page page-grid">
+    <main class="page grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
       <section class="panel">
         <h2 class="panel-title-lg">Zone d'edition</h2>
       </section>
@@ -29,7 +29,7 @@ onMounted(async () => {
       <section class="grid gap-6">
         <div class="panel">
           <h2 class="panel-title">Set actuelle: {{ gemSkinSets?.name }}</h2>
-          <div class="editor-actions">
+          <div class="mt-4 flex flex-wrap gap-2">
             <button class="btn-ghost">Vider le canva</button>
             <button class="btn-ghost">Retour en arrière</button>
             <button class="btn-ghost">Sauvegarder</button>

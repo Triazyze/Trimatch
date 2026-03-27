@@ -13,7 +13,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="min-h-screen">
     <Navbar />
   </div>
 </template>

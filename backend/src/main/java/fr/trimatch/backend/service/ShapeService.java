@@ -70,16 +70,18 @@ public class ShapeService {
         switch (key) {
             case "circle" -> {
                 requireNonNull(shapeDTO.radius(), "Rayon du cercle requis");
-                return new Circle(shapeDTO.name(), shapeDTO.color(), shapeDTO.radius(), shapeDTO.x(), shapeDTO.y());
+                return new Circle(shapeDTO.name(), shapeDTO.color(), shapeDTO.x(), shapeDTO.y(), shapeDTO.radius());
             }
             case "rectangle" -> {
                 requireNonNull(shapeDTO.length(), "Longueur du rectangle requis");
                 requireNonNull(shapeDTO.width(), "Largeur du rectangle requise");
-                return new Rectangle(shapeDTO.name(), shapeDTO.color(), shapeDTO.length(), shapeDTO.width(), shapeDTO.x(), shapeDTO.y());
+                return new Rectangle(shapeDTO.name(), shapeDTO.color(), shapeDTO.x(), shapeDTO.y(), shapeDTO.length(),
+                        shapeDTO.width());
             }
             case "triangle" -> {
                 requireNonNull(shapeDTO.side(), "Côté du triangle requis");
-                return new TriangleEquilateral(shapeDTO.name(), shapeDTO.color(), shapeDTO.side(), shapeDTO.x(), shapeDTO.y());
+                return new TriangleEquilateral(shapeDTO.name(), shapeDTO.color(), shapeDTO.x(), shapeDTO.y(),
+                        shapeDTO.side());
             }
             default -> throw new IllegalArgumentException("Type de forme invalide");
         }

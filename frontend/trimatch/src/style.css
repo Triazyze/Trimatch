@@ -10,7 +10,7 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: rgba(52, 25, 25, 0.859);
+    background-color: rgba(68, 4, 16, 0.859);
     color: #ffffff;
     font-family:
       ui-sans-serif,
@@ -22,14 +22,8 @@
 }
 
 @layer components {
-  .app-shell {
-    @apply min-h-screen;
-  }
   .page {
-    @apply mx-auto max-w-6xl px-6 py-10;
-  }
-  .page-grid {
-    @apply grid gap-6 lg:grid-cols-[1.2fr_0.8fr];
+    @apply mx-auto max-w-7xl px-6 py-10;
   }
   .panel {
     @apply rounded-2xl border border-white/10 bg-white/5 p-6;
@@ -46,49 +40,7 @@
   .panel-muted {
     @apply text-sm text-white/40;
   }
-  .panel-divider {
-    @apply rounded-xl border border-dashed border-white/20;
-  }
   .btn-ghost {
     @apply rounded-lg border border-white/20 px-3 py-2 text-sm hover:border-white/40;
-  }
-  .canvas-shell {
-    @apply mt-6 grid place-items-center rounded-xl border border-dashed border-white/15 bg-black/40 p-4;
-  }
-  .canvas-frame {
-    width: 100%;
-    max-width: 440px;
-    aspect-ratio: 1 / 1;
-  }
-  .canvas-stage {
-    width: 100%;
-    height: 100%;
-    display: block;
-    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.06), transparent 55%),
-      #0b0b12;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  }
-  .editor-actions {
-    @apply mt-4 flex flex-wrap gap-2;
-  }
-  .section-header {
-    @apply flex flex-wrap items-center justify-between gap-4;
-  }
-  .section-actions {
-    @apply flex flex-wrap gap-2;
-  }
-  .card-list {
-    @apply mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3;
-  }
-  .card-link {
-    @apply rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 transition hover:border-white/30 hover:bg-white/10;
-  }
-  .list-item {
-    @apply rounded-lg border border-white/10 px-3 py-2;
-  }
-  .row-item {
-    @apply flex items-center justify-between rounded-lg border border-white/10 px-3 py-2;
   }
 }

@@ -1,3 +1,12 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+TRUNCATE TABLE shape;
+TRUNCATE TABLE gem_skin_set_skins;
+TRUNCATE TABLE gem_skin_set;
+TRUNCATE TABLE gem_skin;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 INSERT IGNORE INTO gem_skin (id, name) VALUES (1, 'Skin Vide');
 INSERT IGNORE INTO gem_skin (id, name) VALUES (2, 'Skin Exemple');
 

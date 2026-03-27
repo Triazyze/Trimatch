@@ -120,6 +120,8 @@ public class GemSkin {
                 this.getId(),
                 this.getName(),
                 this.getShapesAmount(),
+                this.calculateTotalArea(),
+                this.calculateTotalPerimeter(),
                 shapeDtos);
         return s;
     }
