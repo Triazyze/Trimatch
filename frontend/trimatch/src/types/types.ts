@@ -26,3 +26,15 @@ export type GemSkinSet = {
   name: string
 }
 
+export type Gem = {
+  row: number
+  column: number
+  gemSkinId: number
+}
+
+export type GameGrid = {
+  rows: number,
+  columns: number,
+  gems: Gem[]
+}
+

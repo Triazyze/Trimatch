@@ -1,19 +1,17 @@
 package fr.trimatch.backend.model.game;
 
-import fr.trimatch.backend.model.skins.GemSkin;
-
 public class Gem {
     private int id;
     private int scoreValue;
     private int row;
     private int column;
-    private GemSkin skin;
+    private int skinId;
 
-    public Gem(int id, int scoreValue, int row, int column, GemSkin skin) {
+    public Gem(int id, int scoreValue, int row, int column, int skinId) {
         setId(id);
         setScoreValue(scoreValue);
         setPosition(row, column);
-        setSkin(skin);
+        setSkin(skinId);
     }
 
     public Gem() {
@@ -39,8 +37,8 @@ public class Gem {
         return new GemPosition(row, column);
     }
 
-    public GemSkin getSkin() {
-        return skin;
+    public int getSkinId() {
+        return skinId;
     }
 
     public void setId(int id) {
@@ -62,11 +60,11 @@ public class Gem {
         this.column = column;
     }
 
-    public void setSkin(GemSkin skin) {
-        if (skin == null) {
+    public void setSkin(int skinId) {
+        if (skinId < 0) {
             throw new IllegalArgumentException("La gemme doit avoir un skin.");
         }
-        this.skin = skin;
+        this.skinId = skinId;
     }
 
 }
