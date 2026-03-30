@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import Navbar from '../components/NavBar.vue'
+import Navbar from '@/components/NavBar.vue'
+import ShapesComponent from '@/components/ShapesComponent.vue'
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { GemSkin, Shape } from '../types/types'
@@ -15,15 +16,6 @@ onMounted(async () => {
   gemSkinServer.value = await getAPIData<GemSkin>(`/gemskins/${gemId}`)
   gemSkinDraft.value = JSON.parse(JSON.stringify(gemSkinServer.value))
 })
-
-// Permet de calculer les points pour construire un triangle
-function trianglePoints(shape: Shape) {
-  const side = shape.side ?? 0
-  const height = (side * Math.sqrt(3)) / 2
-  const x = shape.x
-  const y = shape.y
-  return `${x},${y + height} ${x + side}, ${y + height} ${x + side / 2}, ${y}`
-}
 
 const selectedId = ref<number | null>(null)
 const selectedShape = ref<Shape | null>(null)
@@ -173,31 +165,12 @@ async function deleteGemSkin() {
                   stroke="rgba(255,255,255,0.75)"
                   stroke-width="1.5"
                 />
-                <g v-for="shape in gemSkinDraft?.shapes" :key="shape.shapeId ?? shape.localId">
-                  <circle
-                    v-if="shape.name === 'circle'"
-                    :cx="shape.x + (shape.radius ?? 0)"
-                    :cy="shape.y + (shape.radius ?? 0)"
-                    :r="shape.radius ?? 0"
-                    :fill="shape.color"
-                    @click="selectShape(shape)"
-                  />
-                  <rect
-                    v-else-if="shape.name === 'rectangle'"
-                    :x="shape.x"
-                    :y="shape.y"
-                    :width="shape.length ?? 0"
-                    :height="shape.width ?? 0"
-                    :fill="shape.color"
-                    @click="selectShape(shape)"
-                  />
-                  <polygon
-                    v-else-if="shape.name === 'triangle'"
-                    :points="trianglePoints(shape)"
-                    :fill="shape.color"
-                    @click="selectShape(shape)"
-                  />
-                </g>
+                <ShapesComponent
+                  v-for="shape in gemSkinDraft?.shapes"
+                  :key="shape.shapeId ?? shape.localId"
+                  :shape="shape"
+                  @shape-click="selectShape"
+                />
               </svg>
             </div>
             <div class="mt-4 flex gap-4 text-sm text-white/60">
