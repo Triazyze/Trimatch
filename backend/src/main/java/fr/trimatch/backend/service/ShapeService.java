@@ -5,8 +5,8 @@ import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 
-import fr.trimatch.backend.dto.ShapeCreateDTO;
-import fr.trimatch.backend.dto.ShapeResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.repository.ShapeRepository;
 

@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import fr.trimatch.backend.dto.ShapeResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.model.skins.GemSkin;
 

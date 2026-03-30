@@ -6,11 +6,11 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import fr.trimatch.backend.dto.GemSkinCreateDTO;
-import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
-import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.ShapeCreateDTO;
-import fr.trimatch.backend.dto.ShapeUpdateDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinCreateDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinDetailResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeUpdateDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import fr.trimatch.backend.model.skins.GemSkin;
 import fr.trimatch.backend.repository.GemSkinRepository;

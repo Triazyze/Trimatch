@@ -5,9 +5,9 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.GemSkinSetCreateDTO;
-import fr.trimatch.backend.dto.GemSkinSetResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinDetailResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinSetCreateDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinSetResponseDTO;
 import fr.trimatch.backend.service.GemSkinSetService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -62,7 +62,7 @@ public class GemSkinSetController {
     }
 
     @GetMapping("/{id}/gemskins")
-    public List<GemSkinResponseDTO> getGemSkinsOfSet(@PathVariable int id) {
+    public List<GemSkinDetailResponseDTO> getGemSkinsOfSet(@PathVariable int id) {
         return gemSkinSetService.getGemSkins(id);
     }
 }

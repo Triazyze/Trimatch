@@ -1,4 +1,4 @@
-package fr.trimatch.backend.dto;
+package fr.trimatch.backend.dto.gemSkinDto;
 
 public record GemSkinResponseDTO(
         Integer gemSkinId,

@@ -1,4 +1,4 @@
-package fr.trimatch.backend.dto;
+package fr.trimatch.backend.dto.gemSkinDto;
 
 import java.util.List;
 

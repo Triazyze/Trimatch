@@ -1,8 +1,7 @@
-package fr.trimatch.backend.dto;
+package fr.trimatch.backend.dto.shapeDto;
 
-public record ShapeResponseDTO(
+public record ShapeUpdateDTO(
         Integer shapeId,
-        Integer gemSkinId,
         String name,
         String color,
         Double x,

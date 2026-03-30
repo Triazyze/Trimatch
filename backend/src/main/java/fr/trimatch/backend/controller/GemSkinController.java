@@ -5,11 +5,11 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import fr.trimatch.backend.dto.GemSkinCreateDTO;
-import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
-import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.ShapeCreateDTO;
-import fr.trimatch.backend.dto.ShapeUpdateDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinCreateDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinDetailResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeUpdateDTO;
 import fr.trimatch.backend.service.GemSkinService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 

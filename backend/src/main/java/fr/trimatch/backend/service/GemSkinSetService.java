@@ -4,9 +4,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.GemSkinSetCreateDTO;
-import fr.trimatch.backend.dto.GemSkinSetResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinDetailResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinSetCreateDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinSetResponseDTO;
 import fr.trimatch.backend.model.skins.GemSkin;
 import fr.trimatch.backend.model.skins.GemSkinSet;
 import fr.trimatch.backend.repository.GemSkinRepository;
@@ -85,10 +85,10 @@ public class GemSkinSetService {
         return saved.buildGemSkinSetResponseDTO();
     }
 
-    public List<GemSkinResponseDTO> getGemSkins(int setId) {
+    public List<GemSkinDetailResponseDTO> getGemSkins(int setId) {
         return getById(setId).getGemSkins()
                 .stream()
-                .map(GemSkin::buildGemSkinResponseDTO)
+                .map(GemSkin::buildGemSkinDetailResponseDTO)
                 .toList();
     }
 

@@ -132,3 +132,41 @@ bash deployment_with_jar.sh
   `SPRING_SQL_INIT_MODE=always` (dans le script).
 
 ---
+
+# Déploiement du front
+
+## 1) Configurer l’URL de l’API côté front
+
+Créer un fichier `frontend/trimatch/.env.production` :
+
+```bash
+VITE_API_URL=http://IP_DU_SERVEUR:8080
+```
+
+## 2) Builder le front en local
+
+```bash
+cd frontend/trimatch
+npm ci
+npm run build
+```
+
+Le build sort dans :
+```
+frontend/trimatch/dist
+```
+
+## 3) Envoyer le build sur le serveur
+
+```bash
+scp -r frontend/trimatch/dist user@IP:/home/user/Documents/johannvalle-trimatch/frontend
+```
+
+
+## 4) CORS côté back
+
+Dans `backend/src/main/java/fr/trimatch/backend/config/CorsConfig.java`, ajouter
+l'URL du front (ex: `http://IP_DU_SERVEUR`):
+```java
+.allowedOrigins("http://localhost:5173", "http://IP_DU_SERVEUR")
+```

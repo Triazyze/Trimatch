@@ -5,8 +5,8 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import fr.trimatch.backend.dto.ShapeCreateDTO;
-import fr.trimatch.backend.dto.ShapeResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeCreateDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeResponseDTO;
 import fr.trimatch.backend.service.ShapeService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 

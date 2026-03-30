@@ -16,9 +16,9 @@ const gemSetId = Number(route.params.id)
 
 onMounted(async () => {
   gameGrid.value = await getAPIData<GameGrid>(
-    `/game/grid/${gemSetId}?rows=${rows}&columns=${columns}`,
+    `/game/grid/1?rows=${rows}&columns=${columns}`,
   )
-  gemSkins.value = await getAPIData<GemSkin[]>(`/gemskinsets/${gemSetId}/gemskins`)
+  gemSkins.value = await getAPIData<GemSkin[]>(`/gemskinsets/1/gemskins`)
 })
 
 const gemSkinMap = computed(() => {

@@ -1,7 +1,6 @@
-package fr.trimatch.backend.dto;
+package fr.trimatch.backend.dto.shapeDto;
 
-public record ShapeUpdateDTO(
-        Integer shapeId,
+public record ShapeCreateDTO(
         String name,
         String color,
         Double x,

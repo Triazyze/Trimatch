@@ -1,6 +1,6 @@
 package fr.trimatch.backend.model.basicShapes;
 
-import fr.trimatch.backend.dto.ShapeResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeResponseDTO;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 

@@ -3,9 +3,9 @@ package fr.trimatch.backend.model.skins;
 import java.util.List;
 import java.util.ArrayList;
 
-import fr.trimatch.backend.dto.GemSkinDetailResponseDTO;
-import fr.trimatch.backend.dto.GemSkinResponseDTO;
-import fr.trimatch.backend.dto.ShapeResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinDetailResponseDTO;
+import fr.trimatch.backend.dto.gemSkinDto.GemSkinResponseDTO;
+import fr.trimatch.backend.dto.shapeDto.ShapeResponseDTO;
 import fr.trimatch.backend.model.basicShapes.*;
 import jakarta.persistence.*;
 
