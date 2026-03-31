@@ -1,16 +1,20 @@
 <script lang="ts" setup>
 import Navbar from '@/components/NavBar.vue'
 import ShapesComponent from '@/components/ShapesComponent.vue'
+import BaseModal from '@/components/BaseModal.vue'
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { GemSkin, Shape } from '../types/types'
 import { deleteAPIData, getAPIData, sendAPIData } from '../services/api'
+import { useModal } from '@/services/useModal'
 
 const gemSkinServer = ref<GemSkin | null>(null)
 const gemSkinDraft = ref<GemSkin | null>(null)
 const route = useRoute()
 const router = useRouter()
 const gemId = Number(route.params.id)
+
+const modal = useModal()
 
 onMounted(async () => {
   gemSkinServer.value = await getAPIData<GemSkin>(`/gemskins/${gemId}`)
@@ -60,22 +64,19 @@ function removeShape() {
 }
 
 function clearCanvas() {
-  const prompt = confirm('Voulez vous effacer toutes les formes ?')
-  if (!gemSkinDraft.value || !prompt) return
+  if (!gemSkinDraft.value) return
   gemSkinDraft.value.shapes = []
 }
 
 function resetDraft() {
-  const prompt = confirm("Voulez vous réinitialiser la gemme à l'état initial ?")
-  if (!gemSkinServer.value || !prompt) return
+  if (!gemSkinServer.value) return
   gemSkinDraft.value = JSON.parse(JSON.stringify(gemSkinServer.value))
   selectedShape.value = null
   selectedId.value = null
 }
 
 async function saveGem() {
-  const prompt = confirm('Voulez vous sauvegarder ?')
-  if (!gemSkinDraft.value || !prompt) return
+  if (!gemSkinDraft.value) return
   const payload = JSON.parse(JSON.stringify(gemSkinDraft.value)) as GemSkin
   const shapes = payload.shapes.map((shape) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -89,22 +90,75 @@ async function saveGem() {
   gemSkinDraft.value = JSON.parse(JSON.stringify(updated))
 }
 
-async function editGemSkinName() {
-  const name = prompt('Nom de la gemme ?')
+async function editGemSkinName(name: string) {
   if (!name) return
 
-  const updated = await sendAPIData<GemSkin>(`/gemskins/${gemId}`, 'PUT', { name })
+  await sendAPIData<GemSkin>(`/gemskins/${gemId}`, 'PUT', { name })
 
-  gemSkinServer.value = updated
-  gemSkinDraft.value = JSON.parse(JSON.stringify(updated))
+  gemSkinServer.value = await getAPIData(`/gemskins/${gemId}`)
+  gemSkinDraft.value = JSON.parse(JSON.stringify(gemSkinServer.value))
+  
 }
 
 async function deleteGemSkin() {
-  const ok = confirm('Etes vous sur de vouloir supprimer la gemme ?')
-  if (!ok) return
-
   await deleteAPIData(`/gemskins/${gemId}`)
   router.push('/edit')
+}
+
+function openEditModal() {
+  modal.openModal({
+    title: 'Nom de la gemme ?',
+    showInput: true,
+    confirmText: 'Mettre à jour',
+    value: gemSkinDraft.value?.name ?? '',
+    onConfirm: async (value) => {
+      await editGemSkinName(value)
+    },
+  })
+}
+
+function openDeleteModal() {
+  modal.openModal({
+    title: 'Supprimer la gemme',
+    message: 'Etes vous sur de vouloir supprimer la gemme ?',
+    confirmText: 'Supprimer',
+    onConfirm: async () => {
+      await deleteGemSkin()
+    },
+  })
+}
+
+function openClearModal() {
+  modal.openModal({
+    title: 'Vider le canva',
+    message: 'Voulez vous effacer toutes les formes ?',
+    confirmText: 'Vider',
+    onConfirm: () => {
+      clearCanvas()
+    },
+  })
+}
+
+function openResetModal() {
+  modal.openModal({
+    title: 'Réinitialiser',
+    message: "Voulez vous réinitialiser la gemme à l'état initial ?",
+    confirmText: 'Réinitialiser',
+    onConfirm: () => {
+      resetDraft()
+    },
+  })
+}
+
+function openSaveModal() {
+  modal.openModal({
+    title: 'Sauvegarder',
+    message: 'Voulez vous sauvegarder ?',
+    confirmText: 'Sauvegarder',
+    onConfirm: async () => {
+      await saveGem()
+    },
+  })
 }
 </script>
 
@@ -124,17 +178,17 @@ async function deleteGemSkin() {
             </div>
           </div>
           <div class="mt-4 flex flex-wrap gap-2">
-            <button class="btn-ghost" @click="editGemSkinName()">Editer</button>
-            <button class="btn-ghost" @click="deleteGemSkin()">Supprimer</button>
+            <button class="btn-ghost" @click="openEditModal()">Editer</button>
+            <button class="btn-ghost" @click="openDeleteModal()">Supprimer</button>
           </div>
         </div>
 
         <div class="panel">
           <h2 class="panel-title">Options du canva</h2>
           <div class="mt-4 flex flex-wrap gap-2">
-            <button @click="clearCanvas()" class="btn-ghost">Vider le canva</button>
-            <button @click="resetDraft()" class="btn-ghost">Revenir à la forme initiale</button>
-            <button @click="saveGem()" class="btn-ghost">Sauvegarder</button>
+            <button @click="openClearModal()" class="btn-ghost">Vider le canva</button>
+            <button @click="openResetModal()" class="btn-ghost">Revenir à la forme initiale</button>
+            <button @click="openSaveModal()" class="btn-ghost">Sauvegarder</button>
           </div>
         </div>
       </section>
@@ -298,5 +352,17 @@ async function deleteGemSkin() {
         </aside>
       </section>
     </main>
+
+    <BaseModal
+      v-model:open="modal.open"
+      v-model="modal.value"
+      :title="modal.title"
+      :message="modal.message"
+      :showInput="modal.showInput"
+      :confirmText="modal.confirmText"
+      :cancelText="modal.cancelText"
+      @confirm="modal.confirm"
+      @cancel="modal.cancel"
+    />
   </div>
 </template>

@@ -1,35 +1,46 @@
 <script lang="ts" setup>
 import Navbar from '../components/NavBar.vue'
+import BaseModal from '@/components/BaseModal.vue'
 import { ref, onMounted } from 'vue'
 import type { GemSkinSet, GemSkin } from '../types/types'
 import { getAPIData, sendAPIData } from '../services/api'
+import { useModal } from '@/services/useModal'
 
 const gemSkins = ref<GemSkin[]>([])
 const gemSkinSets = ref<GemSkinSet[]>([])
+
+const modal = useModal()
 
 onMounted(async () => {
   gemSkins.value = await getAPIData<GemSkin[]>('/gemskins')
   gemSkinSets.value = await getAPIData<GemSkinSet[]>('/gemskinsets')
 })
 
-async function createGemSkin() {
-  const name = prompt('Nom de la gemme ?')
-  if (!name) return
-
-  const created = await sendAPIData<GemSkin>('/gemskins', 'POST', { name })
-
-  gemSkins.value.push(created)
+function createGemSkin() {
+  modal.openModal({
+    title: 'Nom de la gemme ?',
+    showInput: true,
+    confirmText: 'Créer',
+    onConfirm: async (name: string) => {
+      if (!name) return
+      const created = await sendAPIData<GemSkin>('/gemskins', 'POST', { name })
+      gemSkins.value.push(created)
+    },
+  })
 }
 
-async function createGemSkinSet() {
-  const name = prompt('Nom du set ?')
-  if (!name) return
-
-  const created = await sendAPIData<GemSkinSet>('/gemskinsets', 'POST', { name })
-
-  gemSkinSets.value.push(created)
+function createGemSkinSet() {
+  modal.openModal({
+    title: 'Nom du set de gemmes ?',
+    showInput: true,
+    confirmText: 'Créer',
+    onConfirm: async (name: string) => {
+      if (!name) return
+      const created = await sendAPIData<GemSkinSet>('/gemskinsets', 'POST', { name })
+      gemSkinSets.value.push(created)
+    },
+  })
 }
-
 </script>
 
 <template>
@@ -70,5 +81,16 @@ async function createGemSkinSet() {
         </RouterLink>
       </div>
     </main>
+    <BaseModal
+      v-model:open="modal.open"
+      v-model="modal.value"
+      :title="modal.title"
+      :message="modal.message"
+      :showInput="modal.showInput"
+      :confirmText="modal.confirmText"
+      :cancelText="modal.cancelText"
+      @confirm="modal.confirm"
+      @cancel="modal.cancel"
+    />
   </div>
 </template>

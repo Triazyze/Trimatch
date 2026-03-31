@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import Navbar from '../components/NavBar.vue'
+import BaseModal from '@/components/BaseModal.vue'
 import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { GemSkin, GemSkinSet } from '../types/types'
 import { deleteAPIData, getAPIData, sendAPIData } from '../services/api'
+import { useModal } from '@/services/useModal'
 
 const gemSkins = ref<GemSkin[] | null>(null)
 const allGemSkins = ref<GemSkin[]>([])
@@ -12,6 +14,8 @@ const gemSkinSet = ref<GemSkinSet | null>(null)
 const route = useRoute()
 const router = useRouter()
 const gemSkinSetId = Number(route.params.id)
+
+const modal = useModal()
 
 onMounted(async () => {
   gemSkinSet.value = await getAPIData<GemSkinSet>(`/gemskinsets/${gemSkinSetId}`)
@@ -34,21 +38,29 @@ async function removeGemSkinFromSet(gemSkinId: number) {
   gemSkins.value = await getAPIData<GemSkin[]>(`/gemskinsets/${gemSkinSetId}/gemskins`)
 }
 
-async function editGemSkinSetName() {
-  const name = prompt('Nom du set de gemmes ?')
-  if (!name) return
-
-  const updated = await sendAPIData<GemSkinSet>(`/gemskinsets/${gemSkinSetId}`, 'PUT', { name })
-
-  gemSkinSet.value = JSON.parse(JSON.stringify(updated))
+function editGemSkinSetName() {
+  modal.openModal({
+    title: 'Nom du set de gemmes ?',
+    showInput: true,
+    confirmText: 'Mettre à jour',
+    onConfirm: async (name) => {
+      if (!name) return
+      const updated = await sendAPIData<GemSkinSet>(`/gemskinsets/${gemSkinSetId}`, 'PUT', { name })
+      gemSkinSet.value = JSON.parse(JSON.stringify(updated))
+    },
+  })
 }
 
-async function deleteGemSkinSet() {
-  const ok = confirm('Etes vous sur de vouloir supprimer le set de gemme ?')
-  if (!ok) return
-
-  await deleteAPIData(`/gemskinsets/${gemSkinSetId}`)
-  router.push('/edit')
+function deleteGemSkinSet() {
+  modal.openModal({
+    title: 'Supprimer le set',
+    message: 'Etes vous sur de vouloir supprimer ce set ?',
+    confirmText: 'Supprimer',
+    onConfirm: async () => {
+      await deleteAPIData(`/gemskinsets/${gemSkinSetId}`)
+      router.push('/edit')
+    },
+  })
 }
 </script>
 
@@ -110,6 +122,17 @@ async function deleteGemSkinSet() {
           </div>
         </div>
       </section>
+      <BaseModal
+        v-model:open="modal.open"
+        v-model="modal.value"
+        :title="modal.title"
+        :message="modal.message"
+        :showInput="modal.showInput"
+        :confirmText="modal.confirmText"
+        :cancelText="modal.cancelText"
+        @confirm="modal.confirm"
+        @cancel="modal.cancel"
+      />
     </main>
   </div>
 </template>
