@@ -11,6 +11,7 @@ frontend/.env
 .DS_Store
 .vscode/
 node_modules
+.codex
 
 # Environment variables
 .env
