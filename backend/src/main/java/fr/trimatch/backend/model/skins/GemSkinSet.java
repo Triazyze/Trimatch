@@ -1,12 +1,13 @@
 package fr.trimatch.backend.model.skins;
 
 import java.util.List;
+import java.util.Set;
 
 import fr.trimatch.backend.dto.gemSkinDto.GemSkinResponseDTO;
 import fr.trimatch.backend.dto.gemSkinDto.GemSkinSetResponseDTO;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 
 @Entity
 public class GemSkinSet {
@@ -18,7 +19,7 @@ public class GemSkinSet {
 
     @ManyToMany
     @JoinTable(name = "gem_skin_set_skins", joinColumns = @JoinColumn(name = "gem_skin_set_id"), inverseJoinColumns = @JoinColumn(name = "gem_skin_id"))
-    private List<GemSkin> gemSkins = new ArrayList<>();
+    private Set<GemSkin> gemSkins = new HashSet<>();
 
     public GemSkinSet() {
     }
@@ -30,7 +31,7 @@ public class GemSkinSet {
     }
 
     // Set de gemmes avec gemmes
-    public GemSkinSet(int id, String name, List<GemSkin> gemSkins) {
+    public GemSkinSet(int id, String name, Set<GemSkin> gemSkins) {
         this.id = id;
         this.name = name;
         this.gemSkins = gemSkins;
@@ -65,11 +66,11 @@ public class GemSkinSet {
         this.name = name;
     }
 
-    public List<GemSkin> getGemSkins() {
+    public Set<GemSkin> getGemSkins() {
         return gemSkins;
     }
 
-    public void setGemSkin(List<GemSkin> gemSkins) {
+    public void setGemSkin(Set<GemSkin> gemSkins) {
         this.gemSkins = gemSkins;
     }
 

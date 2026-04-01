@@ -3,6 +3,7 @@ package fr.trimatch.backend.service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
@@ -27,9 +28,11 @@ public class GameService {
         if (rows <= 0 || columns <= 0) {
             throw new IllegalArgumentException("La grille doit avoir des dimensions positives");
         }
-        GemSkinSet gemSkinSet = gemSkinSetRepository.findById(id)
+        GemSkinSet gemSkinSet = gemSkinSetRepository.findByIdWithSkinsAndShapes(id)
                 .orElseThrow(() -> new IndexOutOfBoundsException("Aucun skin de gemme avec l'id: " + id));
-        List<GemSkin> skins = gemSkinSet.getGemSkins();
+
+        Set<GemSkin> skinsSet = gemSkinSet.getGemSkins();
+        List<GemSkin> skins = new ArrayList<>(skinsSet); 
 
         if (skins.isEmpty()) {
             throw new IllegalStateException("Aucune gemme disponible pour générer la grille");
