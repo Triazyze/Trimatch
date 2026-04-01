@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router'
 import Navbar from '@/components/NavBar.vue'
 import ShapesComponent from '@/components/ShapesComponent.vue'
+import FlyweightCounter from '@/components/FlyweightCounter.vue'
 
 import { getAPIData } from '@/services/api'
 import type { GameGrid, Gem, GemSkin } from '@/types/types'
@@ -45,6 +46,11 @@ const cells = computed(() => {
     <main class="page">
       <div class="mx-auto w-full max-w-[560px]">
         <h2 class="panel-title-lg mb-4">Grille de jeu</h2>
+        <FlyweightCounter
+          class="mb-4"
+          :gems="gameGrid?.gems ?? []"
+          :skins="gemSkins"
+        />
         <div
           class="grid gap-2"
           :style="{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }"
