@@ -2,9 +2,11 @@ package fr.trimatch.backend.controller;
 
 import org.springframework.web.bind.annotation.*;
 
-import fr.trimatch.backend.dto.gameDto.GameGridResponseDTO;
+import fr.trimatch.backend.dto.gameDto.GameGridDTO;
+import fr.trimatch.backend.dto.gameDto.GameSwapRequestDTO;
 import fr.trimatch.backend.service.GameService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
 
 @Tag(name = "Jeu")
 @RestController
@@ -18,10 +20,16 @@ public class GameController {
     }
 
     @GetMapping("/grid/{id}")
-    public GameGridResponseDTO getRandomGrid(
+    public GameGridDTO getRandomGrid( 
             @RequestParam(defaultValue = "8") int rows,
             @RequestParam(defaultValue = "8") int columns,
             @PathVariable int id) {
         return gameService.getRandomGrid(rows, columns, id);
     }
+
+    @PostMapping("/grid/{id}")
+    public GameGridDTO handleSwap(@RequestBody GameSwapRequestDTO request) {
+        return gameService.handleSwap(request);
+    }
+    
 }

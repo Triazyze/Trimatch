@@ -35,7 +35,7 @@ public class GameGrid {
         return gems;
     }
 
-    public void placeGem(int scoreValue, int row, int col, List<Integer> skinIds) {
+    public void createRandomGem(int scoreValue, int row, int col, List<Integer> skinIds) {
         if (skinIds.isEmpty()) {
             throw new IllegalArgumentException("Il doit y avoir au moins un skin de disponible.");
         }
@@ -45,10 +45,14 @@ public class GameGrid {
         gems[row][col] = new Gem(nextGemId, scoreValue, row, col, skinId);
     }
 
+    public void placeExistingGem(int scoreValue, int row, int col, int skinId) {
+        gems[row][col] = new Gem(nextGemId++, scoreValue, row, col, skinId);
+    }
+
     public void initializeGrid(List<Integer> skinIds) {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                placeGem(100, i, j, skinIds);
+                createRandomGem(100, i, j, skinIds);
             }
         }
     }
@@ -152,7 +156,7 @@ public class GameGrid {
                 }
             }
             for (int row = writeRow; row >= 0; row--) {
-                placeGem(100, row, col, skinIds);
+                createRandomGem(100, row, col, skinIds);
             }
         }
     }
@@ -178,7 +182,7 @@ public class GameGrid {
         gemB.setPosition(row1, col1);
     }
 
-    public boolean swapGemCheck(int row1, int col1, int row2, int col2) {
+    public boolean swapGemCheckIsValid(int row1, int col1, int row2, int col2) {
         swapGem(row1, col1, row2, col2);
         if (validMatches().isEmpty()) {
             swapGem(row1, col1, row2, col2);
