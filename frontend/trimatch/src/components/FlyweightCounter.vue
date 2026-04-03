@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
-import type { Gem, GemSkin } from '@/types/types'
+import type { GemSkin } from '@/types/types'
+import type { Gem } from '@/types/gameTypes'
 
 const props = defineProps<{
   gems: Gem[]
@@ -9,7 +10,7 @@ const props = defineProps<{
 
 const gemCount = computed(() => props.gems.length)
 const uniqueSkinCount = computed(() => {
-  const unique = new Set(props.gems.map((g) => g.gemSkinId))
+  const unique = new Set(props.gems.map((g) => g.skinId))
   return unique.size
 })
 const uniqueShapeCount = computed(() => {

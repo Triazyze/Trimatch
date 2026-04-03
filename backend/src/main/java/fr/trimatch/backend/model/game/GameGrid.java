@@ -12,7 +12,7 @@ public class GameGrid {
     private final int columns;
     private final Gem[][] gems;
     private int nextGemId = 0;
-    private final Random random = new Random();
+    private final Random random;
 
     public GameGrid(int rows, int columns) {
         if (rows <= 0 || columns <= 0) {
@@ -21,6 +21,17 @@ public class GameGrid {
         this.rows = rows;
         this.columns = columns;
         this.gems = new Gem[rows][columns];
+        this.random = new Random();
+    }
+
+    public GameGrid(int rows, int columns, long seed) {
+        if (rows <= 0 || columns <= 0) {
+            throw new IllegalArgumentException("La grille doit avoir des dimensions positives");
+        }
+        this.rows = rows;
+        this.columns = columns;
+        this.gems = new Gem[rows][columns];
+        this.random = new Random(seed);
     }
 
     public int getRows() {

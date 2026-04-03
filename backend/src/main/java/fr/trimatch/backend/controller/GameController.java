@@ -23,8 +23,9 @@ public class GameController {
     public GameGridDTO getRandomGrid( 
             @RequestParam(defaultValue = "8") int rows,
             @RequestParam(defaultValue = "8") int columns,
+            @RequestParam(required = false) Long seed,
             @PathVariable int id) {
-        return gameService.getRandomGrid(rows, columns, id);
+        return gameService.getRandomGrid(rows, columns, id, seed);
     }
 
     @PostMapping("/grid/{id}")

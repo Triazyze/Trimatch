@@ -5,8 +5,17 @@ import ShapesComponent from '@/components/ShapesComponent.vue'
 import FlyweightCounter from '@/components/FlyweightCounter.vue'
 
 import { getAPIData } from '@/services/api'
-import type { GameGrid, Gem, GemSkin } from '@/types/types'
+import type { GemSkin } from '@/types/types'
+import { GameGrid } from '@/services/game'
+import type { Gem } from '@/types/gameTypes'
 import { ref, onMounted, computed } from 'vue'
+
+type GameGridDTO = {
+  rows: number
+  columns: number
+  seed?: number
+  gems: Array<{ row: number; column: number; gemSkinId: number; score?: number }>
+}
 
 const rows = 8
 const columns = 8
@@ -16,9 +25,14 @@ const route = useRoute()
 const gemSetId = Number(route.params.id)
 
 onMounted(async () => {
-  gameGrid.value = await getAPIData<GameGrid>(
+  const dto = await getAPIData<GameGridDTO>(
     `/game/grid/${gemSetId}?rows=${rows}&columns=${columns}`,
   )
+  const grid = new GameGrid(dto.rows, dto.columns, dto.seed)
+  for (const gem of dto.gems) {
+    grid.placeExistingGem(gem.score ?? 100, gem.row, gem.column, gem.gemSkinId)
+  }
+  gameGrid.value = grid
   gemSkins.value = await getAPIData<GemSkin[]>(`/gemskinsets/${gemSetId}/gemskins`)
 })
 
@@ -30,13 +44,30 @@ const cells = computed(() => {
   const total = rows * columns
   const empty: Array<Gem | null> = Array.from({ length: total }, () => null)
   if (!gameGrid.value) return empty
-  for (const gem of gameGrid.value.gems) {
-    const index = gem.row * columns + gem.column
-    if (index >= 0 && index < total) {
-      empty[index] = gem
+  const gridGems = gameGrid.value.getGems()
+  for (let row = 0; row < gridGems.length; row++) {
+    for (let col = 0; col < gridGems[row].length; col++) {
+      const gem = gridGems[row][col]
+      if (gem) {
+        const index = row * columns + col
+        if (index >= 0 && index < total) {
+          empty[index] = gem
+        }
+      }
     }
   }
   return empty
+})
+
+const flatGems = computed(() => {
+  if (!gameGrid.value) return [] as Gem[]
+  const list: Gem[] = []
+  for (const row of gameGrid.value.getGems()) {
+    for (const gem of row) {
+      if (gem) list.push(gem)
+    }
+  }
+  return list
 })
 </script>
 
@@ -48,7 +79,7 @@ const cells = computed(() => {
         <h2 class="panel-title-lg mb-4">Grille de jeu</h2>
         <FlyweightCounter
           class="mb-4"
-          :gems="gameGrid?.gems ?? []"
+          :gems="flatGems"
           :skins="gemSkins"
         />
         <div
@@ -61,12 +92,12 @@ const cells = computed(() => {
             class="aspect-square rounded-lg border border-white/10 bg-white/5 p-2"
           >
             <svg
-              v-if="cell && gemSkinMap.get(cell.gemSkinId)"
+              v-if="cell && gemSkinMap.get(cell.skinId)"
               class="h-full w-full"
               viewBox="0 0 100 100"
             >
               <ShapesComponent
-                v-for="(shape, shapeIndex) in gemSkinMap.get(cell.gemSkinId)?.shapes"
+                v-for="(shape, shapeIndex) in gemSkinMap.get(cell.skinId)?.shapes"
                 :key="shape.shapeId ?? shapeIndex"
                 :shape="shape"
               />
