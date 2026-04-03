@@ -3,6 +3,13 @@ export interface GemPosition {
     column: number;
 }
 
+export type GameGridDTO = {
+    rows: number
+    columns: number
+    seed?: number
+    gems: Array<{ row: number; column: number; gemSkinId: number; score?: number }>
+}
+
 export class Gem {
     constructor(
         public id: number,

@@ -29,10 +29,45 @@ const uniqueShapeCount = computed(() => {
 </script>
 
 <template>
-  <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-2xl text-white/80">
-    Gemmes: <strong class="text-white">{{ gemCount }}</strong>
-    <div></div>
-    Skins uniques: <strong class="text-white">{{ uniqueSkinCount }}</strong>
-    Formes uniques: <strong class="text-white">{{ uniqueShapeCount }}</strong>
-  </div>
+  <aside class="space-y-4">
+    <section class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+      <h2 class="mb-3 text-sm uppercase tracking-[0.2em] text-white/50">Avec Flyweight</h2>
+
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-sm text-white/60">Gemmes</span>
+          <span class="text-xl font-semibold text-white">{{ gemCount }}</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-sm text-white/60">Skins chargés</span>
+          <span class="text-xl font-semibold text-emerald-300">{{ uniqueSkinCount }}</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-sm text-white/60">Formes chargées</span>
+          <span class="text-xl font-semibold text-sky-300">{{ uniqueShapeCount }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+      <h2 class="mb-3 text-sm uppercase tracking-[0.2em] text-white/50">Sans Flyweight</h2>
+
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-sm text-white/60">Gemmes</span>
+          <span class="text-xl font-semibold text-white">{{ gemCount }}</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-sm text-white/60">Skins chargés</span>
+          <span class="text-xl font-semibold text-rose-300">{{ gemCount }}</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-sm text-white/60">Formes chargées</span>
+          <span class="text-xl font-semibold text-amber-300">{{
+            uniqueShapeCount * gemCount
+          }}</span>
+        </div>
+      </div>
+    </section>
+  </aside>
 </template>
