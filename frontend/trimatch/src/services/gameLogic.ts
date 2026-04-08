@@ -8,6 +8,7 @@ export class GameGrid {
     private nextGemId = 0;
     private readonly random: SeededRandom;
 
+    // Initialise une grille vide avec un generateur pseudo-aleatoire optionnel.
     constructor(rows: number, columns: number, seed?: number) {
         if (rows <= 0 || columns <= 0) {
             throw new Error("La grille doit avoir des dimensions positives");
@@ -37,6 +38,7 @@ export class GameGrid {
         return this.gems.map(row => row.map(gem => (gem ? gem.clone() : null)));
     }
 
+    // Cree une gemme aleatoire dans une case precise.
     createRandomGem(scoreValue: number, row: number, col: number, skinIds: number[]): void {
         this.assertInBounds(row, col);
 
@@ -51,6 +53,7 @@ export class GameGrid {
         rowArr[col] = new Gem(id, scoreValue, row, col, skinId);
     }
 
+    // Place une gemme connue (issue du backend) dans la grille.
     placeExistingGem(scoreValue: number, row: number, col: number, skinId: number): void {
         this.assertInBounds(row, col);
         const id = this.nextGemId++;
@@ -58,6 +61,7 @@ export class GameGrid {
         rowArr[col] = new Gem(id, scoreValue, row, col, skinId);
     }
 
+    // Remplit completement la grille avec des gemmes aleatoires.
     initializeGrid(skinIds: number[]): void {
         this.nextGemId = 0;
         for (let i = 0; i < this.rows; i++) {
@@ -67,6 +71,7 @@ export class GameGrid {
         }
     }
 
+    // Verifie s'il existe au moins un swap adjacent qui cree un match.
     checkPossibleMatch(): boolean {
         for (let row = 0; row < this.rows; row++) {
             for (let col = 0; col < this.columns; col++) {
@@ -93,6 +98,7 @@ export class GameGrid {
         return false;
     }
 
+    // Retourne toutes les positions qui forment des lignes de 3+ horizontalement ou verticalement.
     validMatches(): GemPosition[] {
         const matches = new Map<string, GemPosition>();
 
@@ -165,6 +171,7 @@ export class GameGrid {
         return Array.from(matches.values());
     }
 
+    // Supprime les gemmes actuellement matchées en mettant les cases a null.
     removeMatches(): void {
         const matchingGems = this.validMatches();
         for (const pos of matchingGems) {
@@ -173,7 +180,8 @@ export class GameGrid {
         }
     }
 
-    refillGrid(skinIds: number[]): void {
+    // Fait tomber les gemmes vers le bas pour combler les cases vides.
+    applyGravity(): void {
         for (let col = 0; col < this.columns; col++) {
             let writeRow = this.rows - 1;
 
@@ -193,13 +201,27 @@ export class GameGrid {
                     writeRow--;
                 }
             }
+        }
+    }
 
-            for (let row = writeRow; row >= 0; row--) {
+    // Genere de nouvelles gemmes dans les cases vides en haut de chaque colonne.
+    fillEmptyCells(skinIds: number[]): void {
+        for (let col = 0; col < this.columns; col++) {
+            let firstGemRow = this.rows;
+            for (let row = 0; row < this.rows; row++) {
+                const gem = this.getGem(row, col);
+                if (gem) {
+                    firstGemRow = row;
+                    break;
+                }
+            }
+            for (let row = firstGemRow - 1; row >= 0; row--) {
                 this.createRandomGem(100, row, col, skinIds);
             }
         }
     }
 
+    // Echange deux gemmes adjacentes et met a jour leurs coordonnees internes.
     swapGem(row1: number, col1: number, row2: number, col2: number): void {
         this.assertInBounds(row1, col1);
         this.assertInBounds(row2, col2);
@@ -227,6 +249,7 @@ export class GameGrid {
         gemB.setPosition(row1, col1);
     }
 
+    // Tente un swap et annule automatiquement s'il ne cree aucun match.
     swapGemCheckIsValid(row1: number, col1: number, row2: number, col2: number): boolean {
         this.swapGem(row1, col1, row2, col2);
 
@@ -238,6 +261,7 @@ export class GameGrid {
         return true;
     }
 
+    // Melange la grille jusqu'a obtenir au moins un coup jouable (limite d'essais).
     shuffleGrid(): void {
         const list: Gem[] = [];
 
@@ -273,29 +297,14 @@ export class GameGrid {
         } while (!this.checkPossibleMatch() && attempts < 50);
     }
 
-    resolveCascade(skinIds: number[]): GemPosition[][] {
-        const cascades: GemPosition[][] = [];
-
-        while (true) {
-            const matches = this.validMatches();
-            if (matches.length === 0) {
-                break;
-            }
-
-            cascades.push(matches);
-            this.removeMatches();
-            this.refillGrid(skinIds);
-        }
-
-        return cascades;
-    }
-
+    // Regenerer la grille tant qu'elle contient des matches initiaux ou aucun coup possible.
     initializeGridWithoutMatches(skinIds: number[]): void {
         do {
             this.initializeGrid(skinIds);
         } while (this.validMatches().length > 0 || !this.checkPossibleMatch());
     }
 
+    // Melange un tableau en place avec l'algorithme de Fisher-Yates.
     private shuffleArray<T>(array: T[]): void {
         for (let i = array.length - 1; i > 0; i--) {
             const j = this.random.nextInt(i + 1);
@@ -328,6 +337,7 @@ export class GameGrid {
         return rowArr[col] ?? null;
     }
 
+    // Garantit que les coordonnees ciblees sont dans les limites de la grille.
     private assertInBounds(row: number, col: number): void {
         if (row < 0 || row >= this.rows || col < 0 || col >= this.columns) {
             throw new Error("Coordonnées hors de la grille.");

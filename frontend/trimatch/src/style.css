@@ -43,4 +43,11 @@
   .btn-ghost {
     @apply rounded-lg border border-white/20 px-3 py-2 text-sm hover:border-white/40;
   }
+  .cell-svg {
+    transition: transform 150ms ease;
+  }
+  .gem-sprite {
+    transition: transform 200ms ease;
+    will-change: transform;
+  }
 }
