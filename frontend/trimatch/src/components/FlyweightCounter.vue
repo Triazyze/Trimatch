@@ -30,7 +30,7 @@ const uniqueShapeCount = computed(() => {
 
 <template>
   <aside class="space-y-4">
-    <section class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+    <section class="panel panel-compact">
       <h2 class="mb-3 text-sm uppercase tracking-[0.2em] text-white/50">Avec Flyweight</h2>
 
       <div class="space-y-2">
@@ -49,7 +49,7 @@ const uniqueShapeCount = computed(() => {
       </div>
     </section>
 
-    <section class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+    <section class="panel panel-compact">
       <h2 class="mb-3 text-sm uppercase tracking-[0.2em] text-white/50">Sans Flyweight</h2>
 
       <div class="space-y-2">

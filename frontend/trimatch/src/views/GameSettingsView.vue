@@ -28,7 +28,7 @@ onMounted(async () => {
         <RouterLink
           v-for="gemSkinSet in gemSkinSets"
           :key="gemSkinSet.gemSkinSetId"
-          class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 transition hover:border-white/30 hover:bg-white/10"
+          class="tile tile-interactive"
           :to="{ name: 'jouer', params: { id: gemSkinSet.gemSkinSetId } }"
         >
           {{ gemSkinSet.name }}

@@ -238,7 +238,7 @@ function openSaveModal() {
           <div class="panel">
             <h2 class="panel-title">Formes disponibles</h2>
             <ul class="mt-4 grid grid-cols-2 gap-3 text-sm text-white/70">
-              <li class="rounded-lg border border-white/10 px-3 py-2">
+              <li class="mini-tile">
                 <button @click="addShape('circle')" class="mx-auto block">
                   <svg viewBox="0 0 50 50" width="32" height="32">
                     <circle cx="25" cy="25" r="12" fill="white" />
@@ -246,7 +246,7 @@ function openSaveModal() {
                 </button>
               </li>
 
-              <li class="rounded-lg border border-white/10 px-3 py-2">
+              <li class="mini-tile">
                 <button @click="addShape('triangle')" class="mx-auto block">
                   <svg viewBox="0 0 50 50" width="32" height="32">
                     <polygon points="25 10, 40 40, 10 40" fill="white" />
@@ -254,7 +254,7 @@ function openSaveModal() {
                 </button>
               </li>
 
-              <li class="rounded-lg border border-white/10 px-3 py-2">
+              <li class="mini-tile">
                 <button @click="addShape('rectangle')" class="mx-auto block">
                   <svg viewBox="0 0 50 50" width="32" height="32">
                     <rect x="13" y="13" width="24" height="24" fill="white" />
@@ -270,7 +270,7 @@ function openSaveModal() {
               <button @click="removeShape()" class="btn-ghost">Supprimer la forme</button>
             </div>
             <div class="mt-4 grid gap-4">
-              <div class="grid gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-3">
+              <div class="field grid gap-2">
                 <span class="text-xs uppercase tracking-wide text-white/50">Couleur</span>
                 <div class="text-sm text-white/80">
                   <input
@@ -281,7 +281,7 @@ function openSaveModal() {
                   />
                 </div>
               </div>
-              <div class="grid gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-3">
+              <div class="field grid gap-2">
                 <span class="text-xs uppercase tracking-wide text-white/50">Taille</span>
                 <div class="grid gap-3 text-sm text-white/80">
                   <input
@@ -289,7 +289,7 @@ function openSaveModal() {
                     type="range"
                     min="1"
                     max="100"
-                    class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10"
+                    class="h-2 w-full cursor-pointer appearance-none rounded-full bg-black/50"
                     v-model.number="selectedShape.radius"
                   />
                   <div v-else-if="selectedShape?.name === 'rectangle'" class="grid gap-3">
@@ -298,7 +298,7 @@ function openSaveModal() {
                       type="range"
                       min="1"
                       max="100"
-                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10"
+                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-black/50"
                       v-model.number="selectedShape.length"
                     />
                     <span class="text-xs uppercase tracking-wide text-white/50">Largeur</span>
@@ -306,7 +306,7 @@ function openSaveModal() {
                       type="range"
                       min="1"
                       max="100"
-                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10"
+                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-black/50"
                       v-model.number="selectedShape.width"
                     />
                   </div>
@@ -315,12 +315,12 @@ function openSaveModal() {
                     type="range"
                     min="1"
                     max="100"
-                    class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10"
+                    class="h-2 w-full cursor-pointer appearance-none rounded-full bg-black/50"
                     v-model.number="selectedShape.side"
                   />
                 </div>
               </div>
-              <div class="grid gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-3">
+              <div class="field grid gap-2">
                 <span class="text-xs uppercase tracking-wide text-white/50">Position</span>
                 <div class="grid gap-3 text-sm text-white/80 md:grid-cols-2">
                   <div class="grid gap-2">
@@ -330,7 +330,7 @@ function openSaveModal() {
                       min="0"
                       max="100"
                       v-if="selectedShape"
-                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10"
+                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-black/50"
                       v-model.number="selectedShape.x"
                     />
                   </div>
@@ -341,7 +341,7 @@ function openSaveModal() {
                       min="0"
                       max="100"
                       v-if="selectedShape"
-                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10"
+                      class="h-2 w-full cursor-pointer appearance-none rounded-full bg-black/50"
                       v-model.number="selectedShape.y"
                     />
                   </div>

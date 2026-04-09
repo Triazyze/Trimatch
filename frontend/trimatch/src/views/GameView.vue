@@ -30,7 +30,7 @@ const { gemSkins, gemSkinMap, cells, flatGems, gridRef, isResolving, onCellClick
             v-for="(cell, index) in cells"
             :key="index"
             @click="onCellClick(Math.floor(index / columns), index % columns)"
-            class="aspect-square rounded-lg border border-white/10 bg-white/5 p-2 transition"
+            class="game-cell"
             :class="[
               isSelected(Math.floor(index / columns), index % columns) ? 'ring-2 ring-white/80' : '',
               isMatched(Math.floor(index / columns), index % columns)

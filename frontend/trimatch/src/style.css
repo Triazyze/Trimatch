@@ -9,8 +9,13 @@
 
   body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-image: url("public/background.jpeg");
     background-color: rgba(68, 4, 16, 0.859);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: #ffffff;
     font-family:
       ui-sans-serif,
@@ -22,11 +27,30 @@
 }
 
 @layer components {
+  .navbar {
+    @apply border-b border-white/20 bg-red-950/75 backdrop-blur-sm;
+  }
+  .navbar-inner {
+    @apply mx-auto flex w-full items-center justify-between px-3 py-3 sm:px-4;
+  }
+  .navbar-brand {
+    @apply text-2xl font-bold tracking-wide text-white transition hover:text-cyan-200;
+  }
+  .nav-link {
+    @apply rounded-lg border border-white/25 bg-red-950/40 px-4 py-2 text-sm font-medium text-white/85 transition hover:border-cyan-300/60 hover:bg-black/55 hover:text-cyan-100;
+  }
+  .nav-link-cta {
+    @apply border-amber-300/60 bg-amber-300/20 text-amber-100 hover:border-amber-200/80 hover:bg-amber-200/25 hover:text-amber-50;
+  }
+
   .page {
-    @apply mx-auto max-w-7xl px-6 py-10;
+    @apply mx-auto w-full px-3 py-4 sm:px-4;
   }
   .panel {
-    @apply rounded-2xl border border-white/10 bg-white/5 p-6;
+    @apply rounded-2xl border border-white/25 bg-red-950/75 p-6 shadow-lg shadow-black/30 backdrop-blur-sm;
+  }
+  .panel-compact {
+    @apply p-4;
   }
   .panel-title {
     @apply text-lg font-semibold;
@@ -41,7 +65,25 @@
     @apply text-sm text-white/40;
   }
   .btn-ghost {
-    @apply rounded-lg border border-white/20 px-3 py-2 text-sm hover:border-white/40;
+    @apply rounded-lg border border-white/25 bg-red-950/35 px-3 py-2 text-sm text-white/85 transition hover:border-white/45 hover:bg-black/50;
+  }
+  .tile {
+    @apply rounded-xl border border-white/25 bg-red-950/65 px-4 py-3 text-sm text-white/85 shadow-sm shadow-black/20 backdrop-blur-sm;
+  }
+  .tile-interactive {
+    @apply transition hover:border-white/45 hover:bg-red-950/75;
+  }
+  .field {
+    @apply rounded-xl border border-white/25 bg-red-950/60 px-3 py-3 text-white/85 shadow-sm shadow-black/20 backdrop-blur-sm;
+  }
+  .mini-tile {
+    @apply rounded-lg border border-white/25 bg-red-950/55 px-3 py-2 shadow-sm shadow-black/20 backdrop-blur-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/25 bg-red-950/55 px-3 py-2 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-300/50;
+  }
+  .game-cell {
+    @apply aspect-square rounded-lg border border-white/25 bg-red-950/60 p-2 transition;
   }
   .cell-svg {
     transition: transform 150ms ease;

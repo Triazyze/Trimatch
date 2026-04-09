@@ -58,7 +58,7 @@ function createGemSkinSet() {
         <RouterLink
           v-for="gemSkin in gemSkins"
           :key="gemSkin.gemSkinId"
-          class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 transition hover:border-white/30 hover:bg-white/10"
+          class="tile tile-interactive"
           :to="{ name: 'gemme-edition', params: { id: gemSkin.gemSkinId } }"
         >
           {{ gemSkin.name }}
@@ -74,7 +74,7 @@ function createGemSkinSet() {
         <RouterLink
           v-for="gemSkinSet in gemSkinSets"
           :key="gemSkinSet.gemSkinSetId"
-          class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 transition hover:border-white/30 hover:bg-white/10"
+          class="tile tile-interactive"
           :to="{ name: 'gemmeset-edition', params: { id: gemSkinSet.gemSkinSetId } }"
         >
           {{ gemSkinSet.name }}

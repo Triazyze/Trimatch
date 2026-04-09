@@ -75,7 +75,7 @@ function deleteGemSkinSet() {
           <div
             v-for="gemSkin in gemSkins"
             :key="gemSkin.gemSkinId"
-            class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80"
+            class="tile flex items-center justify-between gap-3"
           >
             <span>{{ gemSkin.name }}</span>
             <button class="btn-ghost" @click="removeGemSkinFromSet(gemSkin.gemSkinId)">
@@ -110,7 +110,7 @@ function deleteGemSkinSet() {
             <button
               v-for="gemSkin in availableGemSkins"
               :key="gemSkin.gemSkinId"
-              class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 transition hover:border-white/30 hover:bg-white/10"
+              class="tile tile-interactive flex items-center justify-between gap-3 text-left"
               @click="addGemSkinToSet(gemSkin.gemSkinId)"
             >
               <span>{{ gemSkin.name }}</span>
