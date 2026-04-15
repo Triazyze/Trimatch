@@ -70,6 +70,9 @@
   .tile {
     @apply rounded-xl border border-white/25 bg-red-950/65 px-4 py-3 text-sm text-white/85 shadow-sm shadow-black/20 backdrop-blur-sm;
   }
+  .tile-lg {
+    @apply px-5 py-5 text-base;
+  }
   .tile-interactive {
     @apply transition hover:border-white/45 hover:bg-red-950/75;
   }
@@ -84,6 +87,12 @@
   }
   .game-cell {
     @apply aspect-square rounded-lg border border-white/25 bg-red-950/60 p-2 transition;
+  }
+  .gem-preview {
+    @apply grid h-10 w-10 place-items-center rounded-lg border border-white/25 bg-red-950/55 shadow-sm shadow-black/20;
+  }
+  .gem-preview-svg {
+    @apply h-7 w-7;
   }
   .cell-svg {
     transition: transform 150ms ease;

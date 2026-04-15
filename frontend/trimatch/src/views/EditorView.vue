@@ -48,38 +48,73 @@ function createGemSkinSet() {
     <Navbar />
 
     <main class="page">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <h2 class="panel-title-lg">Edition de gemmes</h2>
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="panel-title-lg">Edition</h1>
         <div class="flex flex-wrap gap-2">
-          <button class="btn-ghost" @click="createGemSkin()">Créer nouvelle gemme</button>
+          <button class="btn-ghost" @click="createGemSkin()">Créer une gemme</button>
+          <button class="btn-ghost" @click="createGemSkinSet()">Créer un set</button>
         </div>
-      </div>
-      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <RouterLink
-          v-for="gemSkin in gemSkins"
-          :key="gemSkin.gemSkinId"
-          class="tile tile-interactive"
-          :to="{ name: 'gemme-edition', params: { id: gemSkin.gemSkinId } }"
-        >
-          {{ gemSkin.name }}
-        </RouterLink>
-      </div>
-      <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
-        <h2 class="panel-title-lg">Edition de set de gemmes</h2>
-        <div class="flex flex-wrap gap-2">
-          <button class="btn-ghost" @click="createGemSkinSet()">Créer nouveau set</button>
+      </header>
+
+      <section class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="grid gap-6">
+          <section class="panel">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="panel-title-lg">Gemmes Communes</h2>
+              <p class="panel-muted">Disponibles pour tous</p>
+            </div>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <RouterLink
+                v-for="gemSkin in gemSkins"
+                :key="gemSkin.gemSkinId"
+                class="tile tile-interactive"
+                :to="{ name: 'gemme-edition', params: { id: gemSkin.gemSkinId } }"
+              >
+                {{ gemSkin.name }}
+              </RouterLink>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="panel-title-lg">Sets communs</h2>
+              <p class="panel-muted">Disponibles pour tous</p>
+            </div>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <RouterLink
+                v-for="gemSkinSet in gemSkinSets"
+                :key="gemSkinSet.gemSkinSetId"
+                class="tile tile-interactive"
+                :to="{ name: 'gemmeset-edition', params: { id: gemSkinSet.gemSkinSetId } }"
+              >
+                {{ gemSkinSet.name }}
+              </RouterLink>
+            </div>
+          </section>
         </div>
-      </div>
-      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <RouterLink
-          v-for="gemSkinSet in gemSkinSets"
-          :key="gemSkinSet.gemSkinSetId"
-          class="tile tile-interactive"
-          :to="{ name: 'gemmeset-edition', params: { id: gemSkinSet.gemSkinSetId } }"
-        >
-          {{ gemSkinSet.name }}
-        </RouterLink>
-      </div>
+
+        <div class="grid gap-6">
+          <section class="panel">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="panel-title-lg">Mes Gemmes</h2>
+              <p class="panel-muted">Espace utilisateur (bientôt)</p>
+            </div>
+            <p class="panel-text mt-4">
+              Cette section s'activera quand on aura une separation "commun" / "utilisateur" dans l'API.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="panel-title-lg">Mes Sets</h2>
+              <p class="panel-muted">Espace utilisateur (bientôt)</p>
+            </div>
+            <p class="panel-text mt-4">
+              Cette section s'activera quand on aura une separation "commun" / "utilisateur" dans l'API.
+            </p>
+          </section>
+        </div>
+      </section>
     </main>
     <BaseModal
       v-model:open="modal.open"

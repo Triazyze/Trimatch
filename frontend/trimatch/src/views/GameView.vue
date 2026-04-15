@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router'
 import Navbar from '@/components/NavBar.vue'
 import ShapesComponent from '@/components/ShapesComponent.vue'
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import FlyweightCounter from '@/components/FlyweightCounter.vue'
 import { useMatch3Game } from '@/services/gameAnimations'
 
@@ -9,6 +10,7 @@ const rows = 8
 const columns = 8
 const route = useRoute()
 const gemSetId = Number(route.params.id)
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { gemSkins, gemSkinMap, cells, flatGems, gridRef, isResolving, onCellClick, isSelected, isMatched, gemStyle } =
   useMatch3Game({ rows, columns, gemSetId })
 </script>
@@ -18,8 +20,7 @@ const { gemSkins, gemSkinMap, cells, flatGems, gridRef, isResolving, onCellClick
     <Navbar />
     <main class="page">
       <div class="mx-auto w-full max-w-[560px]">
-        <FlyweightCounter class="mb-4" :gems="flatGems" :skins="gemSkins" />
-        <h2 class="panel-title-lg mb-4">Grille de jeu</h2>
+        <!-- <FlyweightCounter class="mb-4" :gems="flatGems" :skins="gemSkins" /> -->
         <div
           ref="gridRef"
           class="grid gap-2"
